@@ -1,0 +1,53 @@
+/* Page base: body, headings, focus ring, default border color. Component styles live in the components themselves (Tailwind classes). */
+@layer base {
+  html { color-scheme: light; overflow-x: clip; }
+  html[data-mode='dark'] { color-scheme: dark; }
+  *, ::before, ::after { border-color: var(--color-line); }
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    background: var(--page-bg) fixed;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-heading); }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  /* Everything clickable shows the hand cursor; disabled things show "not allowed". */
+  button, [role='button'], a[href], [role='tab'], [role='option'], [role='menuitem'], [role='menuitemradio'], [role='menuitemcheckbox'],
+  [role='switch'], [role='checkbox'], [role='radio'], summary, label[for], select, input[type='checkbox'], input[type='radio'], input[type='color'] {
+    cursor: pointer;
+  }
+  button:disabled, [role='button']:disabled, [aria-disabled='true'], [data-disabled], select:disabled, input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* A list or grid whose first children fade in once when they are first shown (a very short stagger, under 250 ms in total).
+   Re-renders do not replay it; only newly mounted children animate. */
+@layer components {
+  .enter-list > :nth-child(-n + 6) {
+    animation: item-in var(--motion-duration) var(--motion-ease) backwards;
+  }
+  .enter-list > :nth-child(2) { animation-delay: calc(var(--motion-stagger) * 1); }
+  .enter-list > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+  .enter-list > :nth-child(4) { animation-delay: calc(var(--motion-stagger) * 3); }
+  .enter-list > :nth-child(5) { animation-delay: calc(var(--motion-stagger) * 4); }
+  .enter-list > :nth-child(6) { animation-delay: calc(var(--motion-stagger) * 5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-list > *,
+  [data-slot='sheet-content'],
+  [data-slot='sheet-overlay'],
+  .animate-page-in,
+  .animate-fade-in,
+  .animate-progress {
+    animation: none !important;
+  }
+}

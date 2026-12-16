@@ -1,0 +1,288 @@
+/* hr-management theme: blue primary, cool slate neutrals, light by default plus dark. */
+:root {
+  --color-page: #f6f8fb;
+  --page-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --surface-blur: 0px;
+  --color-ink: #141a26;
+  --color-muted: #5b6474;
+  --color-line: #e2e7ef;
+  --color-hover: #eef3fb;
+  --color-field: #ffffff;
+  --color-danger: #c8281c;
+  --color-success: #15803d;
+  --radius-ui: 0.5rem;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgba(20, 32, 64, 0.04);
+  --color-primary: #0b63e5;
+  --primary-bg: #0b63e5;
+  --color-on-primary: #ffffff;
+  --color-focus: #0b63e5;
+  --color-accent: #c2410c;
+  --color-on-accent: #ffffff;
+  --color-sidebar: #ffffff;
+  --color-panel: #f6f8fb;
+  --overlay: rgba(20, 26, 38, 0.45);
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --motion-duration: 200ms;
+  --motion-slow: 240ms;
+  --motion-stagger: 8ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --tint-gray-bg: #eef0f4;
+  --tint-gray-ink: #3f4757;
+  --tint-red-bg: #fde4e4;
+  --tint-red-ink: #a11d1d;
+  --tint-orange-bg: #feeadb;
+  --tint-orange-ink: #9a3412;
+  --tint-yellow-bg: #fdf3c8;
+  --tint-yellow-ink: #7a5300;
+  --tint-green-bg: #dcf3e3;
+  --tint-green-ink: #166534;
+  --tint-teal-bg: #d3f1ee;
+  --tint-teal-ink: #0f6b63;
+  --tint-blue-bg: #dbe8fe;
+  --tint-blue-ink: #1d4fb8;
+  --tint-purple-bg: #e6e3fd;
+  --tint-purple-ink: #4c3fb0;
+
+  --label-gray-bg: var(--tint-gray-bg);
+  --label-gray-ink: var(--tint-gray-ink);
+  --label-gray-swatch: #8e98a8;
+  --label-red-bg: var(--tint-red-bg);
+  --label-red-ink: var(--tint-red-ink);
+  --label-red-swatch: #e05252;
+  --label-orange-bg: var(--tint-orange-bg);
+  --label-orange-ink: var(--tint-orange-ink);
+  --label-orange-swatch: #e8893e;
+  --label-yellow-bg: var(--tint-yellow-bg);
+  --label-yellow-ink: var(--tint-yellow-ink);
+  --label-yellow-swatch: #d9a420;
+  --label-green-bg: var(--tint-green-bg);
+  --label-green-ink: var(--tint-green-ink);
+  --label-green-swatch: #3ea55d;
+  --label-teal-bg: var(--tint-teal-bg);
+  --label-teal-ink: var(--tint-teal-ink);
+  --label-teal-swatch: #2ea69a;
+  --label-blue-bg: var(--tint-blue-bg);
+  --label-blue-ink: var(--tint-blue-ink);
+  --label-blue-swatch: #3b7be0;
+  --label-purple-bg: var(--tint-purple-bg);
+  --label-purple-ink: var(--tint-purple-ink);
+  --label-purple-swatch: #7667d8;
+
+  --tile-1: #0b63e5;
+  --tile-2: #0d7f79;
+  --tile-3: #5b5fd6;
+  --on-tile: #ffffff;
+  --tile-ring: rgba(255, 255, 255, 0.2);
+
+  --chart-bar: #0b63e5;
+  --chart-track: #cfe0fd;
+
+  --color-brand-panel: #0c1424;
+  --color-on-brand-panel: #ffffff;
+  --color-brand-panel-muted: #b8c3d6;
+}
+
+:root[data-mode='dark'] {
+  --color-page: #0e131b;
+  --page-bg: #0e131b;
+  --color-surface: #161c26;
+  --surface-blur: 0px;
+  --color-ink: #e8edf5;
+  --color-muted: #a3adbd;
+  --color-line: #2a3342;
+  --color-hover: #1d2532;
+  --color-field: #0e131b;
+  --color-danger: #fca5a5;
+  --color-success: #86efac;
+  --radius-ui: 0.5rem;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --color-primary: #7cb0ff;
+  --primary-bg: #1f6fe5;
+  --color-on-primary: #ffffff;
+  --color-focus: #7cb0ff;
+  --color-accent: #fdba74;
+  --color-on-accent: #3b1a00;
+  --color-sidebar: #161c26;
+  --color-panel: #161c26;
+  --overlay: rgba(0, 0, 0, 0.65);
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --motion-duration: 200ms;
+  --motion-slow: 240ms;
+  --motion-stagger: 8ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --tint-gray-bg: #262d39;
+  --tint-gray-ink: #c9d0dc;
+  --tint-red-bg: #3a1d22;
+  --tint-red-ink: #fca5a5;
+  --tint-orange-bg: #3b2416;
+  --tint-orange-ink: #fdba74;
+  --tint-yellow-bg: #3a3115;
+  --tint-yellow-ink: #fcd34d;
+  --tint-green-bg: #16301f;
+  --tint-green-ink: #86efac;
+  --tint-teal-bg: #123330;
+  --tint-teal-ink: #5eead4;
+  --tint-blue-bg: #172a4a;
+  --tint-blue-ink: #93c5fd;
+  --tint-purple-bg: #272348;
+  --tint-purple-ink: #c4b5fd;
+
+  --label-gray-bg: var(--tint-gray-bg);
+  --label-gray-ink: var(--tint-gray-ink);
+  --label-gray-swatch: #7c8799;
+  --label-red-bg: var(--tint-red-bg);
+  --label-red-ink: var(--tint-red-ink);
+  --label-red-swatch: #e06262;
+  --label-orange-bg: var(--tint-orange-bg);
+  --label-orange-ink: var(--tint-orange-ink);
+  --label-orange-swatch: #e08b40;
+  --label-yellow-bg: var(--tint-yellow-bg);
+  --label-yellow-ink: var(--tint-yellow-ink);
+  --label-yellow-swatch: #e3bd2e;
+  --label-green-bg: var(--tint-green-bg);
+  --label-green-ink: var(--tint-green-ink);
+  --label-green-swatch: #52a866;
+  --label-teal-bg: var(--tint-teal-bg);
+  --label-teal-ink: var(--tint-teal-ink);
+  --label-teal-swatch: #4cb5c1;
+  --label-blue-bg: var(--tint-blue-bg);
+  --label-blue-ink: var(--tint-blue-ink);
+  --label-blue-swatch: #5482cc;
+  --label-purple-bg: var(--tint-purple-bg);
+  --label-purple-ink: var(--tint-purple-ink);
+  --label-purple-swatch: #8a6dd4;
+
+  --tile-1: #1f6fe5;
+  --tile-2: #0f766e;
+  --tile-3: #5b5fd6;
+  --on-tile: #ffffff;
+  --tile-ring: rgba(255, 255, 255, 0.16);
+
+  --chart-bar: #4f8ff0;
+  --chart-track: #1d2b44;
+
+  --color-brand-panel: #0c1424;
+  --color-on-brand-panel: #ffffff;
+  --color-brand-panel-muted: #b8c3d6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+    --motion-slow: 0ms;
+    --motion-stagger: 0ms;
+  }
+}
+
+/* ---- Tailwind mapping (shadcn names). The tokens above stay the only source of color, radius and font. ---- */
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+@theme inline {
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--primary-bg);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--color-hover);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-hover);
+  --color-muted-foreground: var(--color-muted);
+  --color-accent: var(--color-hover);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-danger);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-focus);
+  --color-link: var(--color-primary);
+  --color-highlight: var(--color-accent);
+  --color-highlight-foreground: var(--color-on-accent);
+  --color-page: var(--color-page);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-line: var(--color-line);
+  --color-hover: var(--color-hover);
+  --color-field: var(--color-field);
+  --color-on-primary: var(--color-on-primary);
+  --color-danger: var(--color-danger);
+  --color-success: var(--color-success);
+  --color-focus: var(--color-focus);
+  --color-on-accent: var(--color-on-accent);
+  /* Added for this template. */
+  --color-sidebar: var(--color-sidebar);
+  --color-sidebar-foreground: var(--color-ink);
+  --color-sidebar-accent: var(--color-hover);
+  --color-sidebar-accent-foreground: var(--color-ink);
+  --color-sidebar-primary: var(--primary-bg);
+  --color-sidebar-primary-foreground: var(--color-on-primary);
+  --color-sidebar-border: var(--color-line);
+  --color-sidebar-ring: var(--color-focus);
+  --color-panel: var(--color-panel);
+  --color-overlay: var(--overlay);
+  --color-label-gray-bg: var(--label-gray-bg);
+  --color-label-gray-ink: var(--label-gray-ink);
+  --color-label-gray-swatch: var(--label-gray-swatch);
+  --color-label-red-bg: var(--label-red-bg);
+  --color-label-red-ink: var(--label-red-ink);
+  --color-label-red-swatch: var(--label-red-swatch);
+  --color-label-orange-bg: var(--label-orange-bg);
+  --color-label-orange-ink: var(--label-orange-ink);
+  --color-label-orange-swatch: var(--label-orange-swatch);
+  --color-label-yellow-bg: var(--label-yellow-bg);
+  --color-label-yellow-ink: var(--label-yellow-ink);
+  --color-label-yellow-swatch: var(--label-yellow-swatch);
+  --color-label-green-bg: var(--label-green-bg);
+  --color-label-green-ink: var(--label-green-ink);
+  --color-label-green-swatch: var(--label-green-swatch);
+  --color-label-teal-bg: var(--label-teal-bg);
+  --color-label-teal-ink: var(--label-teal-ink);
+  --color-label-teal-swatch: var(--label-teal-swatch);
+  --color-label-blue-bg: var(--label-blue-bg);
+  --color-label-blue-ink: var(--label-blue-ink);
+  --color-label-blue-swatch: var(--label-blue-swatch);
+  --color-label-purple-bg: var(--label-purple-bg);
+  --color-label-purple-ink: var(--label-purple-ink);
+  --color-label-purple-swatch: var(--label-purple-swatch);
+  --radius-sm: calc(var(--radius-ui) - 4px);
+  --radius-md: calc(var(--radius-ui) - 2px);
+  --radius-lg: var(--radius-ui);
+  --radius-xl: var(--radius-card);
+  --radius-ui: var(--radius-ui);
+  --radius-card: var(--radius-card);
+  --shadow-card: var(--shadow-card);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+@theme {
+  --default-transition-duration: var(--motion-duration);
+  --default-transition-timing-function: var(--motion-ease);
+  --animate-fade-in: fade-in var(--motion-duration) var(--motion-ease);
+  --animate-fade-out: fade-out var(--motion-duration) var(--motion-ease) forwards;
+  --animate-pop-in: pop-in var(--motion-duration) var(--motion-ease);
+  --animate-page-in: page-in var(--motion-duration) var(--motion-ease);
+  --animate-slide-in-right: slide-in-right var(--motion-slow) var(--motion-ease);
+  --animate-slide-out-right: slide-out-right var(--motion-slow) var(--motion-ease) forwards;
+  --animate-slide-in-left: slide-in-left var(--motion-slow) var(--motion-ease);
+  --animate-slide-out-left: slide-out-left var(--motion-slow) var(--motion-ease) forwards;
+  --animate-progress: progress 1.1s var(--motion-ease) infinite;
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(0.25rem); } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(0.375rem); } }
+  @keyframes item-in { from { opacity: 0; transform: translateY(0.25rem); } }
+  @keyframes slide-in-right { from { transform: translateX(100%); } }
+  @keyframes slide-out-right { to { transform: translateX(100%); } }
+  @keyframes slide-in-left { from { transform: translateX(-100%); } }
+  @keyframes slide-out-left { to { transform: translateX(-100%); } }
+  @keyframes progress { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+}

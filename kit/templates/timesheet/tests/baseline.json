@@ -1,0 +1,19 @@
+{
+  "backend/core": 82,
+  "backend/modules/attendance": 19,
+  "backend/modules/leave-approval": 23,
+  "backend/modules/payroll": 94,
+  "backend/modules/shift-schedule": 32,
+  "backend/modules/staff-accounts": 21,
+  "backend/modules/staff-auth": 7,
+  "backend/modules/timesheet-notifications": 7,
+  "tests": 2,
+  "web-app-frontend/core": 20,
+  "web-app-frontend/modules/attendance": 6,
+  "web-app-frontend/modules/leave-approval": 5,
+  "web-app-frontend/modules/payroll": 21,
+  "web-app-frontend/modules/shift-schedule": 10,
+  "web-app-frontend/modules/staff-accounts": 6,
+  "web-app-frontend/modules/staff-auth": 5,
+  "web-app-frontend/modules/timesheet-notifications": 2
+}

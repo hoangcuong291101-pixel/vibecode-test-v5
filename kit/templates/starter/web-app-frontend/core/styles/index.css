@@ -1,0 +1,4 @@
+/* Order matters: Tailwind first, then the theme tokens, then the page base. */
+@import 'tailwindcss';
+@import './theme.css';
+@import './base.css';

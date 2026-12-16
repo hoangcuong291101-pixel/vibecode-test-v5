@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <!-- Greyscale shapes only: the colors behind come from the theme (see .auth-art in components.css). -->
+  <circle cx="170" cy="250" r="150" fill="#fff" opacity="0.12"/>
+  <circle cx="170" cy="250" r="95" fill="#fff" opacity="0.35"/>
+  <circle cx="170" cy="250" r="60" fill="#fff" opacity="0.9"/>
+  <path d="M0 470 L110 380 L200 440 L330 330 L460 430 L600 360 V560 H0Z" fill="#000" opacity="0.14"/>
+  <path d="M0 520 L140 440 L260 500 L400 410 L600 520 V620 H0Z" fill="#000" opacity="0.22"/>
+  <path d="M0 600 H600 V640 H0Z" fill="#fff" opacity="0.18"/>
+  <path d="M0 640 C120 610 240 660 360 630 C460 606 540 640 600 626 V800 H0Z" fill="#000" opacity="0.3"/>
+  <path d="M0 700 C140 670 260 720 400 690 C500 668 560 690 600 684 V800 H0Z" fill="#000" opacity="0.38"/>
+  <g fill="#000" opacity="0.55">
+    <path d="M440 520 L452 520 L452 720 L440 720Z"/>
+    <path d="M446 430 L490 540 L402 540Z"/>
+    <path d="M446 480 L500 590 L392 590Z"/>
+    <path d="M446 540 L510 650 L382 650Z"/>
+    <path d="M520 560 L528 560 L528 720 L520 720Z"/>
+    <path d="M524 500 L560 580 L488 580Z"/>
+    <path d="M524 550 L566 630 L482 630Z"/>
+    <path d="M110 600 L118 600 L118 730 L110 730Z"/>
+    <path d="M114 540 L146 610 L82 610Z"/>
+    <path d="M114 580 L152 650 L76 650Z"/>
+  </g>
+  <g fill="#fff" opacity="0.7">
+    <circle cx="60" cy="90" r="2"/><circle cx="260" cy="60" r="2.5"/><circle cx="400" cy="120" r="2"/><circle cx="520" cy="70" r="2.5"/><circle cx="330" cy="200" r="1.8"/>
+  </g>
+</svg>

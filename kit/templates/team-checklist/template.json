@@ -1,0 +1,36 @@
+{
+  "id": "team-checklist",
+  "modules": [
+    "auth",
+    "account",
+    "file-upload",
+    "team-workspace",
+    "notifications",
+    "task-checklist",
+    "personal-notes"
+  ],
+  "titleVi": "Checklist công việc nhóm",
+  "descVi": "Giao việc trong nhóm với trạng thái tuỳ chỉnh, Kanban, việc con, bình luận và thông báo.",
+  "featuresVi": [
+    "Đăng ký và đăng nhập bằng tên đăng nhập và mật khẩu; mật khẩu mới 6–128 ký tự, không dấu và không khoảng trắng",
+    "Mời nhiều thành viên, sao chép liên kết đăng ký và chuyển quyền chủ nhóm",
+    "Việc có trạng thái tuỳ chỉnh theo nhóm, người làm, hạn chót, nhãn, việc con và bình luận kèm ảnh",
+    "Việc của tôi có Danh sách, Theo hạn và Kanban kéo thả",
+    "Tìm việc có dấu hoặc không dấu, lọc và sắp xếp danh sách nhóm, phân trang 20 việc",
+    "Thông báo trong ứng dụng và ghi chú cá nhân",
+    "Chủ nhóm và quản lý có thể tạo sẵn tài khoản cho thành viên, đặt lại mật khẩu, khoá tài khoản",
+    "Đổi hồ sơ, mật khẩu, ảnh đại diện và giao diện sáng hoặc tối",
+    "Tài khoản thử demo / demo123 kèm dữ liệu mẫu (chỉ chạy trên máy bạn)"
+  ],
+  "chipsVi": [
+    "Nhóm và vai trò",
+    "Giao việc",
+    "Bình luận",
+    "Thông báo"
+  ],
+  "preview": [],
+  "demo": {
+    "username": "demo",
+    "password": "demo123"
+  }
+}

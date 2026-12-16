@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn dùng bộ kit</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root {
+  --bg: #f4f3f9; --surface: #ffffff; --ink: #1f1b2e; --muted: #5b5670; --line: #e0dcee; --line-strong: #cdc7e0;
+  --hover: #ebe8f5; --primary: #5b4b8a; --primary-bg: #5b4b8a; --on-primary: #fbfaff; --accent: #b45309;
+  --glow: rgba(91, 75, 138, 0.14); --shadow: 0 8px 24px rgba(52, 40, 96, 0.1);
+  --user-bg: #ebe8f5; --ai-bg: #ffffff;
+  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14121c; --surface: #1e1b2b; --ink: #f0eef7; --muted: #b4afc8; --line: #2e2a44; --line-strong: #3a3552; --hover: #2a2640; --primary: #b9acec; --primary-bg: #7160b8; --accent: #fbbf24; --glow: rgba(113, 96, 184, 0.22); --shadow: 0 8px 24px rgba(0, 0, 0, 0.4); --user-bg: #2a2640; --ai-bg: #1e1b2b; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; background: radial-gradient(60rem 28rem at 50% -8rem, var(--glow), transparent 70%), var(--bg) fixed; color: var(--ink); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-wrap: anywhere; }
+a { color: var(--primary); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.hero { text-align: center; margin-bottom: 1.5rem; }
+.hero h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: -0.01em; }
+.hero p { margin: 0.5rem 0 0; color: var(--muted); }
+.back { display: inline-block; margin-bottom: 1rem; font-size: 0.95rem; }
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: 2rem; }
+nav.toc strong { display: block; margin-bottom: 0.4rem; }
+nav.toc ol { margin: 0; padding-left: 1.4rem; columns: 2 16rem; column-gap: 2rem; }
+nav.toc li { margin: 0.15rem 0; }
+section { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+h2 { font-size: 1.35rem; margin: 0 0 0.75rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.4rem; }
+p, li { font-size: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.25rem; box-shadow: var(--shadow); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--hover); padding: 0.1rem 0.35rem; border-radius: 0.35rem; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.steps li { counter-increment: s; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 0.9rem 1.25rem 0.9rem 3.4rem; }
+.steps li::before { content: counter(s); position: absolute; left: 1rem; top: 0.85rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--primary-bg); color: var(--on-primary); font-weight: 700; display: grid; place-items: center; }
+/* journey */
+.journey { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.journey li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 0.8rem 1rem; margin-bottom: 1.1rem; display: grid; grid-template-columns: 9rem 1fr 1fr; gap: 0.5rem 1rem; }
+.journey li:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: -1.15rem; transform: translateX(-50%); color: var(--primary); font-weight: 700; line-height: 1.1rem; }
+.journey .stage { font-weight: 700; color: var(--primary); }
+.journey small { display: block; color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+@media (max-width: 640px) { .journey li { grid-template-columns: 1fr; } }
+/* tables */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 30rem; }
+th, td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--hover); font-size: 0.9rem; }
+tr:last-child td { border-bottom: 0; }
+/* chat */
+.chat { display: grid; gap: 0.75rem; }
+.msg { border-radius: 1rem; padding: 0.8rem 1rem; border: 1px solid var(--line); max-width: 100%; }
+.msg .who { display: block; font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
+.msg.user { background: var(--user-bg); }
+.msg.ai { background: var(--ai-bg); }
+.msg p { margin: 0.3rem 0; }
+.msg hr { border: 0; border-top: 1px solid var(--line-strong); margin: 0.7rem 0; }
+.msg ul, .msg ol { margin: 0.3rem 0; padding-left: 1.3rem; }
+.msg .opt { color: var(--muted); }
+.note { border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0.5rem; padding: 0.6rem 1rem; margin: 0.75rem 0; }
+.fakelink { color: var(--primary); text-decoration: underline; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 0.8rem; padding: 0.6rem 1rem; margin-bottom: 0.6rem; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: 0.5rem 0 0.2rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Về trang chọn mẫu</a>
+  <header class="hero">
+    <h1>Hướng dẫn dùng bộ kit</h1>
+    <p>Một trang đọc một lần là biết cách làm. Không cần biết code.</p>
+  </header>
+
+  <nav class="toc" aria-label="Mục lục">
+    <strong>Mục lục</strong>
+    <ol>
+      <li><a href="#kit-la-gi">Kit là gì</a></li>
+      <li><a href="#bat-dau">3 bước bắt đầu</a></li>
+      <li><a href="#hanh-trinh">Hành trình của một ứng dụng</a></li>
+      <li><a href="#noi-gi">Bạn muốn gì, nói gì</a></li>
+      <li><a href="#hoi-thoai">Ba đoạn hội thoại mẫu</a></li>
+      <li><a href="#viec-ban-lam">Việc bạn phải tự làm</a></li>
+      <li><a href="#go-du-an">Gỡ dự án</a></li>
+      <li><a href="#su-co">Sự cố thường gặp</a></li>
+    </ol>
+  </nav>
+
+  <section id="kit-la-gi">
+    <h2>1. Kit là gì</h2>
+    <p>Kit là một đội AI làm ứng dụng web tiếng Việt cho bạn. Bạn chỉ nói bạn muốn gì, bằng lời bình thường.</p>
+    <p>AI hỏi lại những điều cần bạn quyết, vẽ bản phác cho bạn xem khi thay đổi lớn hoặc khi bạn muốn, rồi làm và đưa ứng dụng lên mạng khi bạn đồng ý. Bạn không cần gõ lệnh hay đọc code.</p>
+  </section>
+
+  <section id="bat-dau">
+    <h2>2. Ba bước bắt đầu</h2>
+    <ol class="steps">
+      <li><strong>Cài AI của bạn.</strong> Dùng Claude Code hoặc Codex. Mở tệp <code>SETUP.md</code> trong <code>kit/adapters/claude/</code> hoặc <code>kit/adapters/codex/</code> và làm theo, gồm cả lệnh cài một lần.</li>
+      <li><strong>Chọn mẫu.</strong> Mở trang <code>kit/preview/index.html</code> (bấm đúp tệp). Chọn một mẫu ứng dụng rồi bấm <strong>Sao chép mã</strong>.</li>
+      <li><strong>Giao việc.</strong> Mở thư mục <code>vibecode</code> trong AI, dán mã vừa sao chép rồi gửi.</li>
+    </ol>
+  </section>
+
+  <section id="hanh-trinh">
+    <h2>3. Hành trình của một ứng dụng</h2>
+    <p>Mỗi chặng chỉ có hai việc: AI làm gì, bạn làm gì.</p>
+    <ol class="journey">
+      <li><span class="stage">Bắt đầu</span><span><small>AI</small>Dựng dự án từ mẫu bạn chọn.</span><span><small>Bạn</small>Dán mã mẫu và gửi.</span></li>
+      <li><span class="stage">Hỏi đáp</span><span><small>AI</small>Hỏi các điều cần bạn quyết, mỗi lượt tối đa 4 câu, có lựa chọn và đề xuất.</span><span><small>Bạn</small>Trả lời, hoặc gõ "ok" nếu đồng ý hết đề xuất. AI tóm lại "Bạn đã chốt" và hỏi "Mình bắt đầu thiết kế nhé?"; AI chờ bạn trả lời rồi mới làm tiếp.</span></li>
+      <li><span class="stage">Bản phác</span><span><small>AI</small>Khi thay đổi lớn hoặc khi bạn muốn: vẽ bản phác để bạn xem trước, chưa làm thật. Thay đổi nhỏ thì bước này bỏ qua.</span><span><small>Bạn</small>Mở link xem, nói thấy ổn chưa hoặc muốn đổi gì (chốt bản phác).</span></li>
+      <li><span class="stage">Làm</span><span><small>AI</small>Làm ứng dụng, tự kiểm tra, báo tiến độ ngắn gọn.</span><span><small>Bạn</small>Chờ. Không phải làm gì.</span></li>
+      <li><span class="stage">Xem và chốt bản</span><span><small>AI</small>Mở ứng dụng trên máy, gửi link và tài khoản dùng thử.</span><span><small>Bạn</small>Dùng thử, rồi nói chốt bản này hoặc nói cần sửa gì.</span></li>
+      <li><span class="stage">Đưa lên mạng</span><span><small>AI</small>Hỏi một câu, rồi cho ứng dụng chạy trên mạng và cất mã vào kho riêng tư.</span><span><small>Bạn</small>Nói "có", đăng nhập GitHub và Cloudflare bằng link AI gửi.</span></li>
+      <li><span class="stage">Cập nhật</span><span><small>AI</small>Đưa phần mới lên bản trên mạng sau khi bạn đồng ý.</span><span><small>Bạn</small>Nói "cập nhật lên mạng" và trả lời một câu hỏi.</span></li>
+      <li><span class="stage">Tạm dừng, làm tiếp</span><span><small>AI</small>Lưu việc đang làm, tắt hết ứng dụng. Lần sau liệt kê dự án để bạn chọn.</span><span><small>Bạn</small>Nói "tạm dừng", lần sau nói "làm tiếp".</span></li>
+      <li><span class="stage">Gỡ</span><span><small>AI</small>Hỏi bạn muốn gỡ gì, giữ bản sao dữ liệu, xoá và kiểm tra đã mất thật.</span><span><small>Bạn</small>Chọn một trong ba cách, gõ đúng tên dự án.</span></li>
+    </ol>
+  </section>
+
+  <section id="noi-gi">
+    <h2>4. Bạn muốn gì, nói gì</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Bảng bạn muốn gì, nói gì">
+      <table>
+        <thead><tr><th scope="col">Bạn muốn</th><th scope="col">Nói gì</th></tr></thead>
+        <tbody>
+          <tr><td>Thêm tính năng</td><td>Mô tả bằng lời, ví dụ "thêm trang lịch cho ứng dụng".</td></tr>
+          <tr><td>Sửa lỗi</td><td>Nói điều bạn thấy sai, ví dụ "bấm nút Lưu mà không có gì xảy ra".</td></tr>
+          <tr><td>Đổi màu, đổi giao diện</td><td>"Đổi màu chính sang xanh lá."</td></tr>
+          <tr><td>Lưu lại một mốc</td><td>"Lưu lại."</td></tr>
+          <tr><td>Đưa lên mạng lần đầu</td><td>"Đưa lên mạng."</td></tr>
+          <tr><td>Cập nhật bản trên mạng</td><td>"Cập nhật lên mạng."</td></tr>
+          <tr><td>Quay lại bản cũ</td><td>"Quay lại bản cũ."</td></tr>
+          <tr><td>Nghỉ</td><td>"Tạm dừng" (hoặc "nghỉ", "kết thúc", "tắt app").</td></tr>
+          <tr><td>Làm tiếp</td><td>"Làm tiếp."</td></tr>
+          <tr><td>Gỡ khỏi mạng hoặc xoá dự án</td><td>"Gỡ khỏi mạng" hoặc "xoá dự án". AI chỉ làm khi bạn nói, và sẽ hỏi kỹ trước.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="hoi-thoai">
+    <h2>5. Ba đoạn hội thoại mẫu</h2>
+    <p>Lời AI luôn có cùng khuôn: 1 hoặc 2 câu trọng tâm, rồi các khối <strong>Đã xong</strong>, <strong>Xem ở</strong>, <strong>Bạn cần làm</strong>, <strong>Câu hỏi</strong>, ngăn bằng một đường kẻ. Khối nào trống thì bỏ. Câu hỏi luôn nằm cuối.</p>
+
+    <h3>a. Yêu cầu tính năng, câu hỏi, rồi xác nhận</h3>
+    <div class="chat">
+      <div class="msg user"><span class="who">Bạn</span><p>Mình muốn chia việc thành checklist có giờ và ghi chú không giờ, thêm trang lịch và nhãn màu.</p></div>
+      <div class="msg ai"><span class="who">AI</span>
+        <p>Mình hiểu bạn muốn chia việc thành checklist (có giờ) và ghi chú (không giờ), thêm trang lịch và nhãn màu.</p>
+        <hr>
+        <p><strong>Câu hỏi</strong></p>
+        <ol>
+          <li>Trang "Danh sách công việc" hiện gì?<br><span class="opt">A. Cả checklist và ghi chú, có nút lọc (đề xuất) &nbsp; B. Chỉ checklist</span></li>
+          <li>Một checklist có các việc nhỏ bên trong không?<br><span class="opt">A. Không, một ô tích "đã xong" (đề xuất) &nbsp; B. Có, mỗi dòng một ô tích</span></li>
+          <li>Đăng nhập bằng Google như ảnh mẫu?<br><span class="opt">A. Chưa, giữ tên và mật khẩu, chỉ đổi giao diện (đề xuất) &nbsp; B. Có, làm như một yêu cầu riêng sau</span></li>
+        </ol>
+        <p>Trả lời "ok" nếu đồng ý hết các đề xuất.</p>
+      </div>
+      <div class="msg user"><span class="who">Bạn</span><p>ok</p></div>
+      <div class="msg ai"><span class="who">AI</span>
+        <p><strong>Bạn đã chốt</strong></p>
+        <ul>
+          <li>Việc có giờ là checklist, không giờ là ghi chú; mỗi việc tối đa 1 nhãn màu.</li>
+          <li>3 trang: Danh sách (lọc, dạng hàng hoặc thẻ), Lịch (ngày, tuần, tháng), Ghi chú.</li>
+          <li>Giao diện theo ảnh đăng nhập bạn gửi.</li>
+        </ul>
+        <hr>
+        <p>Mình bắt đầu thiết kế nhé?</p>
+      </div>
+    </div>
+    <p class="note">Mỗi lượt AI hỏi tối đa 4 câu. Còn câu cần quyết thì AI hỏi tiếp. Bạn đổi ý hay thêm ý lúc nào cũng được, AI sẽ tính lại.</p>
+
+    <h3>b. Xem bản mới và chốt bản</h3>
+    <div class="chat">
+      <div class="msg ai"><span class="who">AI</span>
+        <p>Bản mới của ứng dụng đã chạy được trên máy bạn.</p>
+        <hr>
+        <p><strong>Đã xong</strong></p>
+        <ul><li>Trang Danh sách có nút lọc, trang Lịch và nhãn màu.</li></ul>
+        <hr>
+        <p><strong>Xem ở</strong></p>
+        <p><span class="fakelink">Mở ứng dụng</span> (tài khoản dùng thử: xem ngay trong tin nhắn)</p>
+        <hr>
+        <p><strong>Bạn cần làm</strong></p>
+        <ul>
+          <li>Bấm Thêm việc, nhập tên, thấy việc mới ở đầu danh sách.</li>
+          <li>Bấm một nhãn màu, danh sách chỉ còn việc có nhãn đó.</li>
+        </ul>
+        <hr>
+        <p><strong>Câu hỏi</strong></p>
+        <p>Bạn xem thấy ổn chưa? Ổn thì mình lưu bản v2.</p>
+        <p>Muốn đưa lên mạng thì bạn nói nhé.</p>
+      </div>
+      <div class="msg user"><span class="who">Bạn</span><p>ok</p></div>
+      <div class="msg ai"><span class="who">AI</span>
+        <p>Đã lưu bản v2: thêm trang Lịch, nhãn màu và nút lọc.</p>
+      </div>
+    </div>
+    <p class="note">Nếu ứng dụng đã chạy trên mạng, câu hỏi cuối là "Ổn thì mình lưu bản v2 và cập nhật lên mạng." AI không tự rủ bạn đưa lên mạng.</p>
+
+    <h3>c. Đưa lên mạng lần đầu</h3>
+    <div class="chat">
+      <div class="msg user"><span class="who">Bạn</span><p>Đưa lên mạng.</p></div>
+      <div class="msg ai"><span class="who">AI</span>
+        <p>Mình sẽ đưa ứng dụng lên mạng cho người khác dùng được. Cần đăng nhập GitHub và Cloudflare (hai lần bấm trên trình duyệt), máy sẽ hiện hộp xin quyền, bạn bấm Cho phép.</p>
+        <hr>
+        <p><strong>Câu hỏi</strong></p>
+        <p>Đưa lên mạng bây giờ nhé?</p>
+      </div>
+      <div class="msg user"><span class="who">Bạn</span><p>Có.</p></div>
+      <div class="msg ai"><span class="who">AI</span>
+        <p>Trước hết là GitHub, nơi cất mã của bạn.</p>
+        <hr>
+        <p><strong>Bạn cần làm</strong></p>
+        <p>Bấm link, dán mã mình gửi, rồi bấm Authorize.</p>
+        <p><span class="fakelink">Đăng nhập GitHub</span> (mã: ABCD-1234)</p>
+        <hr>
+        <p>Xong bạn nói "xong" nhé.</p>
+      </div>
+      <div class="msg user"><span class="who">Bạn</span><p>Xong.</p></div>
+      <div class="msg ai"><span class="who">AI</span>
+        <p>Còn Cloudflare, nơi chạy ứng dụng trên mạng.</p>
+        <hr>
+        <p><strong>Bạn cần làm</strong></p>
+        <p>Bấm link, rồi bấm Allow.</p>
+        <p><span class="fakelink">Đăng nhập Cloudflare</span></p>
+        <hr>
+        <p>Xong bạn nói "xong" nhé.</p>
+      </div>
+      <div class="msg user"><span class="who">Bạn</span><p>Xong.</p></div>
+      <div class="msg ai"><span class="who">AI</span>
+        <p>Ứng dụng đã chạy trên mạng. Bản trên mạng bắt đầu trống (dữ liệu ở máy không đi theo).</p>
+        <hr>
+        <p><strong>Đã xong</strong></p>
+        <ul><li>Mã được cất trong kho GitHub riêng tư của bạn.</li></ul>
+        <hr>
+        <p><strong>Xem ở</strong></p>
+        <p><span class="fakelink">Mở ứng dụng trên mạng</span></p>
+      </div>
+    </div>
+    <p class="note">Nếu bạn đã đăng nhập một nơi thì AI chỉ gửi một lượt. Trong tin nhắn thật, mỗi link nằm trên một dòng riêng, đầy đủ và bấm được.</p>
+  </section>
+
+  <section id="viec-ban-lam">
+    <h2>6. Việc bạn phải tự làm</h2>
+    <div class="card">
+      <ul>
+        <li>Trả lời câu hỏi của AI.</li>
+        <li>Xem bản phác và bản làm xong, rồi chốt hoặc nói cần sửa.</li>
+        <li>Đăng nhập <strong>GitHub</strong> và <strong>Cloudflare</strong> khi đưa lên mạng. Cloudflare: bấm link, rồi bấm Allow. GitHub: dán mã AI gửi, rồi bấm Authorize.</li>
+        <li>Khi gỡ khỏi mạng: AI xin quyền xoá kho trên GitHub một lần khi gỡ, bạn bấm cấp.</li>
+      </ul>
+      <p>Bạn cần tài khoản GitHub và Cloudflare, cả hai miễn phí. Ngoài ra không có việc nào khác.</p>
+      <p>Link AI gửi sẽ mở ngay trong cửa sổ trình duyệt của ứng dụng Claude hoặc ChatGPT. Không mở được thì chép link rồi dán vào Chrome.</p>
+    </div>
+  </section>
+
+  <section id="go-du-an">
+    <h2>7. Gỡ dự án</h2>
+    <p>Gỡ là xoá thật. AI chỉ làm khi bạn nói, hỏi bạn chọn, rồi bạn gõ đúng tên dự án để xác nhận.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Ba cách gỡ dự án">
+      <table>
+        <thead><tr><th scope="col">Lựa chọn</th><th scope="col">Mất gì</th><th scope="col">Còn gì</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gỡ khỏi mạng</strong></td><td>Ứng dụng trên mạng, dữ liệu trên mạng, kho mã GitHub.</td><td>Thư mục dự án trên máy.</td></tr>
+          <tr><td><strong>Xoá ở máy</strong></td><td>Thư mục dự án trên máy (vào Thùng rác).</td><td>Bản trên mạng vẫn chạy.</td></tr>
+          <tr><td><strong>Xoá hết</strong></td><td>Tất cả những thứ ở hai dòng trên.</td><td>Chỉ còn bản sao dữ liệu nếu bạn chọn giữ.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>AI hỏi bạn có muốn giữ một bản sao dữ liệu không (đề xuất: có). Bản sao nằm ở thư mục <code>backups</code>. Muốn lấy lại thư mục dự án đã xoá ở máy, mở Thùng rác của máy và kéo thư mục ra. Gỡ xong AI kiểm tra lại, cái nào còn sót thì báo rõ.</p>
+  </section>
+
+  <section id="su-co">
+    <h2>8. Sự cố thường gặp</h2>
+    <div class="faq">
+      <details><summary>Link không mở được</summary><p>Trong ứng dụng Claude hoặc ChatGPT, link mở ngay trong cửa sổ trình duyệt của ứng dụng. Không mở được thì chép link rồi dán vào Chrome.</p></details>
+      <details><summary>Ứng dụng không hiện</summary><p>Nói "mở app". AI sẽ mở lại ứng dụng và gửi link mới.</p></details>
+      <details><summary>Máy hỏi quyền</summary><p>Bấm <strong>Cho phép</strong>. Đó là hộp xin quyền của máy khi AI làm việc cho bạn.</p></details>
+      <details><summary>Mã đăng nhập hết hạn</summary><p>Nói "xong" hoặc "thử lại". AI sẽ tạo mã mới cho bạn.</p></details>
+      <details><summary>Ứng dụng trên máy tự tắt</summary><p>Ứng dụng tự tắt sau khoảng 30 phút không dùng. Nói "mở app" để mở lại.</p></details>
+      <details><summary>Trang trên mạng ngừng trả lời</summary><p>Gói miễn phí của Cloudflare ngừng trả lời sau 100.000 lượt mỗi ngày, tới 7 giờ sáng hôm sau (giờ Việt Nam) chạy lại.</p></details>
+      <details><summary>Hai dự án mở cùng lúc, hai địa chỉ khác nhau</summary><p>Bình thường. Mỗi dự án có một địa chỉ riêng trên máy. Dùng đúng link AI gửi cho dự án đó.</p></details>
+    </div>
+  </section>
+</div>
+</body>
+</html>

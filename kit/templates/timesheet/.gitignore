@@ -1,0 +1,17 @@
+node_modules/
+web-app-frontend/dist/
+backend/.wrangler/
+.wrangler/
+.dev.vars
+backend/.dev.vars
+.kit/
+.env*
+*.log
+.DS_Store
+
+# Local Netlify folder
+.netlify
+
+# Playwright
+playwright-report/
+test-results/

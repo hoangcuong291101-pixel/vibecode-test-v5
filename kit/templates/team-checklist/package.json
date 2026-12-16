@@ -1,0 +1,46 @@
+{
+  "name": "vibecode-team-checklist",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "backend",
+    "web-app-frontend"
+  ],
+  "scripts": {
+    "dev": "wrangler dev --config backend/wrangler.jsonc --persist-to backend/.wrangler/state --port 8787",
+    "build": "npm --workspace=web-app-frontend run build",
+    "lint": "oxlint .",
+    "typecheck": "npm --workspace=backend run typecheck && npm --workspace=web-app-frontend run typecheck",
+    "check:structure": "node tooling/check-structure.mjs",
+    "check:shared": "node tooling/check-shared.mjs",
+    "check:specs": "node tooling/check-specs.mjs",
+    "check:tests": "node tooling/check-tests.mjs",
+    "check:migration": "node tooling/check-migration.mjs",
+    "test:backend:unit": "npm --workspace=backend run test:unit",
+    "test:backend:routes": "npm --workspace=backend run test:routes",
+    "test:frontend:unit": "npm --workspace=web-app-frontend run test",
+    "test:e2e": "playwright test --config tests/playwright.config.ts",
+    "test": "npm run test:backend:unit && npm run test:backend:routes && npm run test:frontend:unit",
+    "check": "npm run lint && npm run typecheck && npm run check:structure && npm run check:shared && npm run check:specs && npm run check:tests && npm run check:migration && npm test",
+    "verify": "npm run check && npm run build && npm run test:e2e",
+    "deploy": "npm run build && wrangler deploy --config backend/wrangler.jsonc",
+    "deploy:ci": "npm run db:migrate:remote && npm run build && wrangler deploy --config backend/wrangler.jsonc",
+    "db:migrate": "wrangler d1 migrations apply DB --local --config backend/wrangler.jsonc --persist-to backend/.wrangler/state",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote --config backend/wrangler.jsonc",
+    "db:seed": "wrangler d1 execute DB --local --config backend/wrangler.jsonc --persist-to backend/.wrangler/state --file backend/db/seed.sql",
+    "db:reset": "sh reset.sh",
+    "db:backup": "node scripts/db-backup.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@playwright/test": "^1.65.2",
+    "oxlint": "^1.59.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}

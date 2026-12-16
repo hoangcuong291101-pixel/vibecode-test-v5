@@ -1,0 +1,68 @@
+window.makeCrmSeed = function () {
+  return {
+    team: { id: 1, name: 'Kinh doanh Miền Nam' },
+    members: [
+      { id: 1, name: 'Nguyễn Minh Quân', username: 'demo', initials: 'MQ', role: 'owner', title: 'Trưởng nhóm', active: true },
+      { id: 2, name: 'Trần Thảo Vy', username: 'thaovy', initials: 'TV', role: 'manager', title: 'Quản lý khu vực', active: true },
+      { id: 3, name: 'Lê Hoàng Nam', username: 'hoangnam', initials: 'HN', role: 'member', title: 'Chuyên viên tư vấn', active: true },
+    ],
+    labels: [
+      { id: 1, name: 'Khách VIP', color: 'teal' },
+      { id: 2, name: 'Cần gấp', color: 'red' },
+      { id: 3, name: 'B2B', color: 'blue' },
+      { id: 4, name: 'Giới thiệu', color: 'green' },
+      { id: 5, name: 'Tiềm năng cao', color: 'orange' },
+    ],
+    stages: [
+      { id: 1, name: 'Mới', type: 'open', order: 1 },
+      { id: 2, name: 'Đã liên hệ', type: 'open', order: 2 },
+      { id: 3, name: 'Báo giá', type: 'open', order: 3 },
+      { id: 4, name: 'Thương lượng', type: 'open', order: 4 },
+      { id: 5, name: 'Thắng', type: 'won', order: 5 },
+      { id: 6, name: 'Thua', type: 'lost', order: 6 },
+    ],
+    contacts: [
+      { id: 1, name: 'Chị Nguyễn Lan Anh', type: 'company', company: 'Nội thất An Gia', phone: '0903 412 889', email: 'lananh@noithatangia.vn', ownerId: 1, ownerLeft: false, labels: [1, 3], lastCare: 'Hôm nay' },
+      { id: 2, name: 'Anh Phạm Tuấn Kiệt', type: 'company', company: 'Logistics Sao Mai', phone: '0918 205 714', email: 'kiet.pham@saomailog.vn', ownerId: 2, ownerLeft: false, labels: [2, 3], lastCare: 'Hôm qua' },
+      { id: 3, name: 'Anh Võ Đức Minh', type: 'person', company: 'Cà phê Mộc', phone: '0987 654 321', email: 'minh@caphemoc.vn', ownerId: 3, ownerLeft: false, labels: [4], lastCare: '3 ngày trước' },
+      { id: 4, name: 'Chị Đặng Thuỳ Trang', type: 'company', company: 'Thẩm mỹ Hoa Sen', phone: '0909 112 334', email: 'trang@hoasenspa.vn', ownerId: 1, ownerLeft: false, labels: [1, 5], lastCare: '2 ngày trước' },
+      { id: 5, name: 'Anh Bùi Quốc Bảo', type: 'company', company: 'Cơ khí Tân Tiến', phone: '0932 778 901', email: 'bao.bui@tantien.com.vn', ownerId: 2, ownerLeft: false, labels: [3], lastCare: '5 ngày trước' },
+      { id: 6, name: 'Chị Hồ Ngọc Hân', type: 'person', company: 'Tiệm bánh Bơ Sữa', phone: '0974 881 220', email: 'han.ho@bosua.vn', ownerId: 3, ownerLeft: false, labels: [4], lastCare: '1 tuần trước' },
+      { id: 7, name: 'Anh Trịnh Quang Huy', type: 'person', company: 'Cửa hàng Đèn LED Huy', phone: '0912 334 556', email: 'huy@denledhuy.vn', ownerId: 1, ownerLeft: true, labels: [5], lastCare: '2 tuần trước' },
+      { id: 8, name: 'Chị Lý Mỹ Linh', type: 'company', company: 'Vận tải Phương Nam', phone: '0908 665 112', email: 'linh.ly@phuongnam.vn', ownerId: 2, ownerLeft: false, labels: [1, 3], lastCare: '4 ngày trước' },
+      { id: 9, name: 'Anh Ngô Tấn Phát', type: 'person', company: 'Nông sản Xanh', phone: '0919 774 330', email: 'phat@nongsanxanh.vn', ownerId: 3, ownerLeft: false, labels: [4, 5], lastCare: 'Hôm qua' },
+    ],
+    deals: [
+      { id: 1, title: 'Gói phần mềm quản lý 12 tháng', contactId: 1, stageId: 4, value: 48000000, closeDate: '2026-12-22', ownerId: 1, note: 'Khách yêu cầu xuất hoá đơn VAT trước ngày 25.' },
+      { id: 2, title: 'Triển khai kho bãi chi nhánh 2', contactId: 2, stageId: 3, value: 35000000, closeDate: '2026-12-28', ownerId: 2, note: '' },
+      { id: 3, title: 'Gói POS & CRM chuỗi 4 quán', contactId: 3, stageId: 1, value: 18500000, closeDate: '2027-01-05', ownerId: 3, note: '' },
+      { id: 4, title: 'Nâng cấp gói chăm sóc VIP', contactId: 4, stageId: 2, value: 26000000, closeDate: '2026-12-24', ownerId: 1, note: '' },
+      { id: 5, title: 'Hệ thống theo dõi đơn gia công', contactId: 5, stageId: 2, value: 42000000, closeDate: '2027-01-10', ownerId: 2, note: '' },
+      { id: 6, title: 'Gói bán hàng đa kênh', contactId: 6, stageId: 5, value: 15000000, closeDate: '2026-12-10', ownerId: 3, note: '' },
+      { id: 7, title: 'Đào tạo đội ngũ bán hàng Q4', contactId: 1, stageId: 5, value: 12000000, closeDate: '2026-12-05', ownerId: 1, note: '' },
+      { id: 8, title: 'Tích hợp tổng đài CSKH', contactId: 2, stageId: 6, value: 22000000, closeDate: '2026-12-01', ownerId: 2, note: '' },
+      { id: 9, title: 'Quản lý đội xe giao nhận', contactId: 8, stageId: 3, value: 54000000, closeDate: '2026-12-29', ownerId: 2, note: '' },
+    ],
+    notes: [
+      { id: 1, contactId: 1, type: 'Gọi', authorId: 1, time: 'Hôm nay, 14:20', text: 'Đã trao đổi lại điều khoản thanh toán 2 đợt. Chị Lan Anh đồng ý trình giám đốc ký trong tuần này.' },
+      { id: 2, contactId: 1, type: 'Gặp', authorId: 2, time: '12/12/2026', text: 'Demo trực tiếp tại showroom Quận 7, khách quan tâm phần báo cáo doanh số theo nhân viên.' },
+      { id: 3, contactId: 2, type: 'Gọi', authorId: 2, time: 'Hôm qua, 16:45', text: 'Đã gửi bảng báo giá chi tiết qua Zalo, hẹn sáng thứ 5 gọi lại chốt phạm vi.' },
+      { id: 4, contactId: 4, type: 'Khác', authorId: 1, time: '13/12/2026', text: 'Gửi tài liệu hướng dẫn phân quyền quản lý chi nhánh.' },
+    ],
+    dealComments: [
+      { id: 1, dealId: 1, authorId: 1, time: 'Hôm nay, 15:10', text: 'Khách đề nghị chiết khấu 5% nếu thanh toán 1 lần khi ký hợp đồng.' },
+      { id: 2, dealId: 1, authorId: 2, time: 'Hôm qua, 11:00', text: 'Đã chuẩn bị sẵn phụ lục bảo hành 12 tháng gửi kèm.' },
+      { id: 3, dealId: 2, authorId: 2, time: '13/12/2026', text: 'Cần phối hợp thêm kỹ thuật khảo sát kho chi nhánh 2 vào thứ 6.' },
+    ],
+    followUps: [
+      { id: 1, contactId: 2, title: 'Gọi lại xác nhận báo giá chi nhánh 2', due: 'Hôm qua · 15:00', bucket: 'overdue', ownerId: 1, done: false },
+      { id: 2, contactId: 1, title: 'Nhắc ký hợp đồng gói 12 tháng', due: 'Hôm nay · 16:30', bucket: 'today', ownerId: 1, done: false },
+      { id: 3, contactId: 4, title: 'Hỏi phản hồi tài liệu phân quyền', due: 'Hôm nay · 17:30', bucket: 'today', ownerId: 1, done: false },
+      { id: 4, contactId: 3, title: 'Hẹn lịch demo tại quán Quận 3', due: 'Ngày mai · 10:00', bucket: 'upcoming', ownerId: 3, done: false },
+      { id: 5, contactId: 5, title: 'Gửi mẫu hợp đồng tham khảo', due: '18/12 · 09:30', bucket: 'upcoming', ownerId: 2, done: false },
+      { id: 6, contactId: 6, title: 'Bàn giao tài khoản chính thức', due: '10/12 · 14:00', bucket: 'done', ownerId: 3, done: true },
+      { id: 7, contactId: 8, title: 'Xác nhận lịch chạy thử đội xe', due: '19/12 · 14:00', bucket: 'upcoming', ownerId: 2, done: false },
+      { id: 8, contactId: 9, title: 'Gửi bảng giá gói cơ bản', due: 'Hôm nay · 18:00', bucket: 'today', ownerId: 3, done: false },
+    ],
+  };
+};

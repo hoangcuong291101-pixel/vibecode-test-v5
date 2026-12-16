@@ -1,0 +1,30 @@
+{
+  // One Worker serves both the UI (../web-app-frontend/dist) and the API (/api/*), plus one D1 database.
+  "name": "vibecode-timesheet",
+  "main": "core/app.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // No database_id: not needed locally. On the first deploy, kit/tools/cloud.mjs deploy creates the D1 database explicitly (wrangler d1 create) and writes database_id here.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "vibecode-timesheet-db", "migrations_dir": "db/migrations" }
+  ],
+  // db/seed.sql is bundled as text for the test-only reset route.
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
+  // Nightly job at 00:05 Vietnam time (17:05 UTC): closes attendance and payroll periods.
+  "triggers": { "crons": ["5 17 * * *"] },
+  // Only /api/* reaches the Worker first; every other path is a static file or falls back to index.html.
+  "env": {
+    "e2e": {
+      "vars": { "APP_NOW": "2026-12-09T08:15", "TEST_MODE": "1" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "vibecode-timesheet-e2e", "migrations_dir": "db/migrations" }
+      ]
+    }
+  },
+  "assets": {
+    "directory": "../web-app-frontend/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "single-page-application"
+  }
+}

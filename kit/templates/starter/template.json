@@ -1,0 +1,16 @@
+{
+  "id": "starter",
+  "titleVi": "Dự án trống",
+  "descVi": "Khung trống để bắt đầu từ con số không: thanh trên cùng, giao diện sáng tối, chưa có đăng nhập.",
+  "featuresVi": [
+    "Thanh trên cùng có tên ứng dụng và nút sáng/tối",
+    "Một trang chủ trống, sẵn sàng để bạn nói với AI muốn làm gì",
+    "Bộ thành phần giao diện dùng sẵn (nút, ô nhập, thẻ, cửa sổ, thông báo...)",
+    "Chưa có đăng nhập, chưa có dữ liệu mẫu"
+  ],
+  "chipsVi": [
+    "Trống",
+    "Sáng / Tối",
+    "Trang chủ"
+  ]
+}

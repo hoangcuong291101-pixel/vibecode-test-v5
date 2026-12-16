@@ -1,0 +1,70 @@
+#print-root {
+  display: none;
+}
+
+.receipt-paper {
+  background: Canvas;
+  color: CanvasText;
+  border: 1px solid var(--color-line);
+}
+
+.receipt-paper.k80 {
+  width: 72mm;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 4mm;
+}
+
+.receipt-paper.a5 {
+  width: 128mm;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 8mm;
+}
+
+.receipt-rule {
+  border-top: 1px dashed currentColor;
+  margin: 8px 0;
+  opacity: 0.45;
+}
+
+@page a5 {
+  size: A5 portrait;
+  margin: 10mm;
+}
+
+@page k80 {
+  size: 80mm auto;
+  margin: 4mm;
+}
+
+@media print {
+  body > *:not(#print-root) {
+    display: none;
+  }
+
+  #print-root {
+    display: block;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  #print-root .receipt-paper {
+    border: none;
+    margin: 0 auto;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  #print-root .receipt-paper.a5 {
+    page: a5;
+  }
+
+  #print-root .receipt-paper.k80 {
+    page: k80;
+  }
+
+  #print-root tr {
+    break-inside: avoid;
+  }
+}

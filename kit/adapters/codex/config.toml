@@ -1,0 +1,12 @@
+# Codex project config for the vibecode folder (copied to .codex/config.toml by install.sh).
+# Codex reads this file only when the project folder is trusted (it asks on first open).
+
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"   # git commit/push, gh and wrangler ask first (.git is read-only in the sandbox)
+
+[sandbox_workspace_write]
+network_access = true   # needed for `npm install`, `git push`, `gh` and `wrangler`
+
+[agents]
+max_concurrent_threads_per_session = 1      # one subagent at a time (kit/RULES.md section 2)
+default_subagent_reasoning_effort = "medium"

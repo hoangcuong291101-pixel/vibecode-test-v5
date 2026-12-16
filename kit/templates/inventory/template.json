@@ -1,0 +1,35 @@
+{
+  "id": "inventory",
+  "modules": [
+    "auth",
+    "account",
+    "team-workspace",
+    "shop-invites",
+    "product-catalog",
+    "stock",
+    "sales-pos"
+  ],
+  "titleVi": "Quản lý sản phẩm và kho",
+  "descVi": "Bán hàng tại quầy (POS), in phiếu A5/K80, nhập/xuất kho, kiểm kho và cân bằng, khách hàng, báo cáo doanh thu và lãi gộp cho cửa hàng bán lẻ nhỏ.",
+  "featuresVi": [
+    "Đăng ký, đăng nhập và quản lý cửa hàng với vai trò Chủ cửa hàng và Nhân viên",
+    "Bán hàng tại quầy (POS) tính tiền nhanh, giảm giá đ/% và tiền thừa, in phiếu A5 / 80mm",
+    "Quản lý sản phẩm, danh mục, nhà cung cấp, cảnh báo sắp hết hàng và hết hàng",
+    "Phiếu nhập/xuất kho, sổ kho ghi mọi biến động, chặn tồn âm và huỷ phiếu an toàn",
+    "Kiểm kho theo phạm vi, đối chiếu chênh lệch và cân bằng tồn kho tự động",
+    "Quản lý khách hàng kèm lịch sử mua hàng, báo cáo doanh thu, lãi gộp và xuất CSV",
+    "Chủ cửa hàng có thể tạo sẵn tài khoản cho nhân viên, đặt lại mật khẩu, khoá tài khoản",
+    "Tài khoản thử demo / demo123 kèm dữ liệu mẫu (chỉ chạy trên máy bạn)"
+  ],
+  "chipsVi": [
+    "Bán hàng POS",
+    "Kho hàng",
+    "Kiểm kho",
+    "Báo cáo"
+  ],
+  "preview": [],
+  "demo": {
+    "username": "demo",
+    "password": "demo123"
+  }
+}

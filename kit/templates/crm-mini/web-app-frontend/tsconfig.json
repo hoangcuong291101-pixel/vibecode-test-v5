@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["core/**/*", "modules/**/*", "submodules/**/*", "vite.config.ts", "vitest.config.ts"],
+  "exclude": ["core/api/auth.ts", "core/api/files.ts", "core/api/inbox.ts", "core/api/workspaces.ts"]
+}

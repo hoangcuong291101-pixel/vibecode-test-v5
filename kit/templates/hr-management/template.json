@@ -1,0 +1,38 @@
+{
+  "id": "hr-management",
+  "modules": [
+    "auth",
+    "account",
+    "file-upload",
+    "team-workspace",
+    "notifications",
+    "document-upload",
+    "recruiting",
+    "interviews",
+    "employees"
+  ],
+  "titleVi": "Quản lý nhân sự & tuyển dụng",
+  "descVi": "Đăng tin tuyển dụng lên trang công khai, nhận hồ sơ và CV, kéo ứng viên qua bảng kanban, lên lịch phỏng vấn và chấm phiếu đánh giá, quản lý hồ sơ nhân sự.",
+  "featuresVi": [
+    "Đăng ký, đăng nhập chia đôi và quản lý nhiều doanh nghiệp với 4 vai trò (Quản trị chủ, Quản trị, Tuyển dụng, Người phỏng vấn)",
+    "Trang tuyển dụng công khai nhận hồ sơ và CV (PDF, DOC, DOCX) lưu trữ trên R2",
+    "Bảng kanban kéo thả ứng viên qua 5 vòng, loại có lý do và khôi phục",
+    "Lịch phỏng vấn dạng danh sách và lưới theo người phỏng vấn, chấm phiếu đánh giá 1–5",
+    "Soạn email từ mẫu có sẵn biến, dòng thời gian hoạt động và nhắc việc",
+    "Chuyển ứng viên nhận việc thành hồ sơ nhân sự, ẩn thông tin nhạy cảm theo vai trò",
+    "Tổng quan KPI, biểu đồ hồ sơ theo tuần, nguồn ứng viên và xuất CSV",
+    "Quản trị có thể tạo sẵn tài khoản cho nhân sự, đặt lại mật khẩu, khoá tài khoản",
+    "Tài khoản thử demo / demo123 kèm dữ liệu mẫu (chỉ chạy trên máy bạn)"
+  ],
+  "chipsVi": [
+    "Tuyển dụng ATS",
+    "Kanban",
+    "Phỏng vấn",
+    "Nhân sự"
+  ],
+  "preview": [],
+  "demo": {
+    "username": "demo",
+    "password": "demo123"
+  }
+}

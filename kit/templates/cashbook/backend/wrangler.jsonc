@@ -1,0 +1,20 @@
+{
+  // One Worker serves both the UI (../web-app-frontend/dist) and the API (/api/*), plus one D1 database.
+  "name": "vibecode-cashbook",
+  "main": "core/app.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // No database_id: not needed locally. On the first deploy, kit/tools/cloud.mjs deploy creates the D1 database explicitly (wrangler d1 create) and writes database_id here.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "vibecode-cashbook-db", "migrations_dir": "db/migrations" }
+  ],
+  // Wrangler simulates FILES locally. For deployment, set bucket_name to an existing bucket in the destination Cloudflare account.
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "vibecode-cashbook-files", "remote": false }],
+  // Only /api/* reaches the Worker first; every other path is a static file or falls back to index.html.
+  "assets": {
+    "directory": "../web-app-frontend/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "single-page-application"
+  }
+}

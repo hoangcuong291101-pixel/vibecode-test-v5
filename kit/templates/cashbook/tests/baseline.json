@@ -1,0 +1,21 @@
+{
+  "backend/core": 33,
+  "backend/modules/account": 21,
+  "backend/modules/auth": 32,
+  "backend/modules/budgets-goals": 20,
+  "backend/modules/debts": 14,
+  "backend/modules/file-upload": 21,
+  "backend/modules/reports": 3,
+  "backend/modules/team-workspace": 32,
+  "backend/modules/wallet-ledger": 63,
+  "tests": 2,
+  "web-app-frontend/core": 16,
+  "web-app-frontend/modules/account": 7,
+  "web-app-frontend/modules/auth": 9,
+  "web-app-frontend/modules/budgets-goals": 3,
+  "web-app-frontend/modules/debts": 1,
+  "web-app-frontend/modules/file-upload": 7,
+  "web-app-frontend/modules/reports": 6,
+  "web-app-frontend/modules/team-workspace": 3,
+  "web-app-frontend/modules/wallet-ledger": 14
+}

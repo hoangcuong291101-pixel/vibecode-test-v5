@@ -1,0 +1,37 @@
+{
+  "id": "crm-mini",
+  "modules": [
+    "auth",
+    "account",
+    "file-upload",
+    "team-workspace",
+    "contacts",
+    "deals",
+    "follow-ups",
+    "overview"
+  ],
+  "titleVi": "CRM mini",
+  "descVi": "Sổ khách hàng và bảng cơ hội bán hàng cho nhóm bán hàng 2–15 người hoặc người bán hàng cá nhân: theo dõi khách hàng, cơ hội theo giai đoạn, lịch sử chăm sóc và nhắc gọi lại.",
+  "featuresVi": [
+    "Đăng nhập, phân quyền nhóm bán hàng (Chủ nhóm, Quản lý, Nhân viên) và tạo tài khoản nhân viên",
+    "Bảng kanban cơ hội bán hàng kéo thả qua các giai đoạn có thể tuỳ chỉnh, tổng giá trị từng cột",
+    "Sổ khách hàng dạng lưới hoặc bảng có lọc nhãn, người phụ trách và tìm kiếm có dấu/không dấu",
+    "Hồ sơ khách 2 cột với dòng thời gian chăm sóc, ghi chú nhanh và liên kết cơ hội, nhắc việc",
+    "Nhắc gọi lại nhóm theo Quá hạn, Hôm nay, Sắp tới, Đã xong; đánh dấu xong nhanh",
+    "Tổng quan KPI, cơ hội theo giai đoạn và việc cần làm hôm nay",
+    "Tài khoản thử demo / demo123 kèm dữ liệu mẫu (chỉ chạy trên máy bạn)"
+  ],
+  "chipsVi": [
+    "Khách hàng",
+    "Kanban",
+    "Cơ hội",
+    "Nhắc gọi lại",
+    "Ghi chú",
+    "Nhóm bán hàng"
+  ],
+  "preview": [],
+  "demo": {
+    "username": "demo",
+    "password": "demo123"
+  }
+}

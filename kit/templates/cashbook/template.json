@@ -1,0 +1,37 @@
+{
+  "id": "cashbook",
+  "modules": [
+    "auth",
+    "account",
+    "file-upload",
+    "team-workspace",
+    "wallet-ledger",
+    "budgets-goals",
+    "debts",
+    "reports"
+  ],
+  "titleVi": "Sổ thu chi",
+  "descVi": "Ghi thu chi hằng ngày trong vài giây, quản lý nhiều ví, ngân sách tháng, mục tiêu tiết kiệm, công nợ và báo cáo.",
+  "featuresVi": [
+    "Đăng ký và đăng nhập bằng tên đăng nhập và mật khẩu; dữ liệu riêng từng tài khoản",
+    "Nhiều ví (tiền mặt, ngân hàng, ví điện tử) với thẻ màu kiểu ngân hàng, số dư luôn đúng",
+    "Ghi thu, chi, chuyển ví trong vài giây; gõ tắt 45k, tìm kiếm có dấu hoặc không dấu",
+    "Giao dịch định kỳ (ngày, tuần, tháng) tự động ghi đúng hạn khi mở ứng dụng",
+    "Mục tiêu tiết kiệm với vòng tiến độ, góp tiền và rút tiền qua chuyển ví",
+    "Ngân sách tháng theo hạng mục, công nợ cho vay / đi vay và báo cáo biểu đồ Recharts",
+    "Xuất CSV theo bộ lọc hiện tại và tài khoản thử demo / demo123 kèm dữ liệu mẫu"
+  ],
+  "chipsVi": [
+    "Thu chi",
+    "Ví",
+    "Ngân sách",
+    "Mục tiêu",
+    "Công nợ",
+    "Báo cáo"
+  ],
+  "preview": [],
+  "demo": {
+    "username": "demo",
+    "password": "demo123"
+  }
+}

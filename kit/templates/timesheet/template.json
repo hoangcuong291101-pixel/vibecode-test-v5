@@ -1,0 +1,24 @@
+{
+  "id": "timesheet",
+  "titleVi": "Chấm công và tính lương",
+  "descVi": "Quản lý lịch làm việc hành chính và theo ca, chấm công, đơn xin nghỉ, ứng lương và tính lương tự động theo kỳ.",
+  "featuresVi": [
+    "Đăng nhập cho quản trị viên và nhân viên do quản trị viên cấp tài khoản",
+    "Hai kiểu lịch làm việc: Hành chính (giờ cố định mỗi ngày) và Theo ca (xếp nhân viên vào ca mẫu, có thể cấp quyền tự đổi ca)",
+    "Chấm công vào/ra ca, tự động tính đi muộn và tăng ca theo cài đặt cửa hàng",
+    "Đơn xin nghỉ (nghỉ phép có lương, nghỉ không lương) và ứng lương trong hạn mức",
+    "Kỳ công và kỳ lương tự động tạo theo ngày cài đặt, nhân viên báo sai để quản trị viên chỉnh trước khi chốt",
+    "Xuất bảng công và bảng lương CSV chuẩn Excel, thông báo trong ứng dụng",
+    "Tài khoản thử demo / demo123 (quản trị viên) và minh / demo123 (nhân viên) kèm dữ liệu mẫu"
+  ],
+  "chipsVi": [
+    "Chấm công",
+    "Lịch làm việc",
+    "Nghỉ & Ứng lương",
+    "Tính lương"
+  ],
+  "demo": {
+    "username": "demo",
+    "password": "demo123"
+  }
+}

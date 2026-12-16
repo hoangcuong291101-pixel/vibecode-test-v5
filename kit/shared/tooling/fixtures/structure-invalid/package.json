@@ -1,0 +1,7 @@
+{
+  "name": "invalid-app",
+  "dependencies": {
+    "prisma": "^5.0.0",
+    "axios": "^1.0.0"
+  }
+}
