@@ -4,6 +4,8 @@ Codex là trợ lý AI của OpenAI (bản dòng lệnh CLI và ứng dụng Cod
 
 Có hai nơi để gõ, đừng nhầm: **Terminal** (cửa sổ gõ lệnh của máy; các bước 1 và 2) và **khung chat của Codex** (bước 3 trở đi). Lệnh `sh ...`, `npm ...` chỉ gõ ở Terminal (ngoại lệ: `/hooks` ở bước 3).
 
+> **Cách dễ hơn:** làm theo mục "Bắt đầu trong 3 bước" ở `README.md` (dán link bộ kit cho AI, AI tự cài, bạn không cần mở Terminal). Trang này là cách cài tay, dùng khi cách dễ gặp trục trặc.
+
 ## 3 bước (làm một lần, đúng thứ tự)
 
 1. **Chuẩn bị.** Làm mục "Chuẩn bị" trong `README.md` ở thư mục `vibecode` (Node.js 24 LTS, tối thiểu 22.12, kiểm tra bằng `node -v`; Python 3; cách mở Terminal trong thư mục). Rồi cài Codex CLI, trong Terminal gõ:

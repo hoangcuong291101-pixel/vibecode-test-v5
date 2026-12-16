@@ -1,30 +1,31 @@
 # Bộ kit AI thực chiến
 
-Thư mục này là một bộ kit: một đội AI làm ứng dụng web tiếng Việt cho bạn. Bạn là khách hàng, chỉ cần nói bạn muốn gì. Không cần biết code.
+Bộ kit này không phải một ứng dụng. Nó là bộ luật và công cụ giúp AI (Claude Code hoặc Codex) làm ứng dụng web tiếng Việt cho bạn. Bạn chỉ trò chuyện với AI trong khung chat, không cần biết code, không cần mở Terminal.
 
-## Chuẩn bị
+## Bắt đầu trong 3 bước
 
-Bộ kit chạy trên **macOS và Linux**. Windows dùng **WSL** (xem cuối mục này). Làm một lần:
+1. **Mở AI trong một thư mục trống.** Tạo một thư mục mới (ví dụ `Documents/vibecode`). Mở thư mục đó trong ứng dụng **Claude** (mục Code) hoặc **Codex**.
+2. **Dán câu này vào khung chat rồi gửi:**
 
-1. **Cài Node.js.** Vào https://nodejs.org, tải bản **LTS** (khuyên dùng Node 24 LTS, tối thiểu 22.12) và cài như phần mềm bình thường. Mở Terminal mới, gõ `node -v`: ra số từ `v22.12` trở lên là được.
-2. **Kiểm tra Python 3.** Trong Terminal gõ `python3 --version`. Phải ra số phiên bản (ví dụ `Python 3.12.4`). Trên Mac, nếu máy hỏi cài "Command Line Tools", bấm **Cài đặt** và chờ xong một lần là có Python 3. Thiếu Python 3 thì các hook bảo vệ của kit không chạy.
-3. **Biết cách mở Terminal trong một thư mục.** (Dùng sau khi tải bộ kit về.)
-   - **Mac:** bấm Cmd+Space, gõ "Terminal", Enter. Gõ `cd ` (có dấu cách sau `cd`), kéo **thư mục gốc của bộ kit** (thư mục bạn tải về ở "Bước 0" bên dưới) thả vào cửa sổ Terminal, bấm Enter.
-   - **Linux:** mở Terminal (Ctrl+Alt+T), gõ `cd ` rồi kéo thư mục gốc của bộ kit thả vào cửa sổ, bấm Enter.
-   - **Windows:** cài WSL theo https://learn.microsoft.com/windows/wsl/install, mở Ubuntu (WSL) và làm như Linux. Đặt thư mục bộ kit trong ổ WSL (ví dụ `~/vibecode`), không để trong ổ `C:`.
+   ```
+   Cài bộ kit https://github.com/hoangcuong291101-pixel/vibecode-test-v5 vào thư mục này và bắt đầu
+   ```
 
-## 3 bước bắt đầu
+   AI tự tải bộ kit vào đúng thư mục đang mở, kiểm tra máy và cài đặt. Khi AI hỏi xác nhận, bạn trả lời **"có"**. Khi máy hiện hộp thoại xin quyền, bấm **Cho phép**.
+3. **Nói ý tưởng của bạn**, ví dụ "làm app quản lý chi tiêu gia đình". Bạn cũng có thể xem mẫu có sẵn trước (AI sẽ gửi đường dẫn) rồi chọn một mẫu.
 
-**Bước 0: Tải bộ kit về máy.** Bạn đang đọc trang GitHub của bộ kit (https://github.com/hoangcuong291101-pixel/vibecode-test-v5). Chọn một trong hai cách:
+Máy cần **macOS hoặc Linux** (Windows dùng WSL). Thiếu gì (Node.js, Python 3), AI sẽ báo và hướng dẫn từng bước ngắn.
 
-- **Cách dễ (không cần cài gì thêm):** bấm nút xanh **Code** ở đầu trang GitHub, chọn **Download ZIP**. Tải xong, bấm đúp tệp ZIP để giải nén, rồi chuyển thư mục vừa giải nén ra chỗ riêng của bạn (ví dụ `Documents`).
-- **Cách dùng git** (nếu máy đã có git): mở Terminal, gõ `git clone https://github.com/hoangcuong291101-pixel/vibecode-test-v5.git vibecode` rồi Enter. Thư mục `vibecode` sẽ xuất hiện trong thư mục hiện tại.
+## Dành cho AI: cài bộ kit (English, for the AI)
 
-Thư mục vừa tải về (có `README.md`, `AGENTS.md` và thư mục `kit` bên trong) chính là **thư mục gốc** của bạn: mọi dự án sẽ được tạo trong đó. Từ đây gọi tắt là "thư mục gốc".
-
-1. **Cài AI của bạn.** Dùng **Claude Code** (`kit/adapters/claude/SETUP.md`) hoặc **Codex** (`kit/adapters/codex/SETUP.md`).
-2. **Chọn mẫu.** Bấm đúp `kit/preview/index.html` để xem mẫu, chọn một mẫu và bấm **"Sao chép mã"** (hoặc cứ mô tả thẳng ý tưởng của bạn cho AI).
-3. **Giao việc.** Dùng AI để **mở thư mục gốc** (bước chọn thư mục để làm việc; hoặc trong Terminal đã `cd` vào thư mục gốc, gõ `claude` hoặc `codex`), dán mã (hoặc gõ ý tưởng) rồi gửi. Hãy mở đúng thư mục gốc, đừng mở thư mục cha hay thư mục con.
+When the customer asks to install this kit from its GitHub link:
+1. **Install into the folder that is open now** (the session's working folder). Never create a subfolder. If the folder already has `AGENTS.md` and `kit/`, skip to step 3. If it has other files, list them and ask before continuing.
+2. **Download** (no git needed), after one short yes/no confirmation:
+   `curl -fsSL https://codeload.github.com/hoangcuong291101-pixel/vibecode-test-v5/tar.gz/refs/heads/main | tar -xz --strip-components=1`
+3. **Check the machine:** `node -v` (need ≥ 22.12) and `python3 --version`. If missing, give the customer 1–3 short click-only steps (download link, installer), then re-check yourself.
+4. **Install the adapter:** tell the customer in one sentence that it adds the kit's roles, skills, guard hooks and permission settings to this folder, ask for one "có", then run it yourself: `sh kit/adapters/claude/install.sh` (Claude Code) or `sh kit/adapters/codex/install.sh` (Codex; also ask the customer to trust the folder and approve hooks with `/hooks`).
+5. **Start now, in this session:** read `AGENTS.md`, `kit/RULES.md`, then follow `kit/workflows/bat-dau.md`. If the new roles or skills are not loaded yet in this session, play the roles in sequence as `AGENTS.md` allows. Tell the customer the guards will be fully active the next time they open this folder; do not ask them to restart now.
+6. Send the template gallery as a link (`kit/preview/index.html`) and ask for their idea.
 
 ## Cách làm việc với AI
 
@@ -39,6 +40,6 @@ Thư mục vừa tải về (có `README.md`, `AGENTS.md` và thư mục `kit` b
 
 Muốn người khác mở được ứng dụng, nói **"đưa lên mạng"**. AI sẽ hỏi lại một lần rồi làm gần hết; bạn chỉ cần:
 - Có hai tài khoản miễn phí: **GitHub** (github.com) và **Cloudflare** (cloudflare.com).
-- Bấm vào đường dẫn AI gửi để đồng ý đăng nhập (riêng GitHub có thêm một mã để dán), và bấm **Cho phép** nếu máy hiện hộp thoại xin quyền. (Dự phòng: mở Terminal trong thư mục gốc và chạy `sh kit/tools/setup-accounts.sh`.)
+- Bấm vào đường dẫn AI gửi để đồng ý đăng nhập (riêng GitHub có thêm một mã để dán), và bấm **Cho phép** nếu máy hiện hộp thoại xin quyền.
 - Khi chốt bản mới hoặc nói **"cập nhật lên mạng"**, AI tự cập nhật bản trực tuyến. Nói **"quay lại bản cũ"** để về phiên bản trước (dữ liệu trong ứng dụng không quay lại theo).
 - Mã nguồn lưu trong kho GitHub **riêng tư**; ứng dụng thì ai có đường dẫn đều mở được.

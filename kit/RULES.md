@@ -30,6 +30,8 @@ Ask only when the answer changes what is built (never technical questions). At a
 - **Links:** Complete markdown link on its own line, followed by `"Bấm vào link (trong Claude/ChatGPT app link mở ngay trong cửa sổ trình duyệt của app; không mở được thì chép link dán vào Chrome)."`
 - **App & login (Leader only):** Open/rebuild via `sh scripts/dev-stop.sh && sh scripts/dev-open.sh` (`--status` if unchanged); stop all via `sh kit/tools/stop-all.sh`; login via `sh kit/tools/setup-accounts.sh --ai`. Never run `start.sh` or `wrangler dev` directly.
 - **Permission notice:** Before the first command group needing OS approval, tell the customer once to click `"Cho phép"`.
+- **Customer works 100% in chat:** Never ask the customer to open Terminal or type a command. Run every command yourself. For commands that install, change permissions, use the network, or touch data/online state, first ask one short yes/no question; the customer's "có" is enough.
+- **Steps for the customer:** Short numbered steps, 1 line each, only clicks or answers (open a link, click "Cho phép", reply "có"). Never paste commands for the customer to run.
 
 ## 5. Safety flags (Leader only)
 Create under `projects/<name>/.kit/` only after customer approval (where required) and delete immediately after:
