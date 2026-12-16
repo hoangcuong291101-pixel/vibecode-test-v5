@@ -17,6 +17,7 @@ The customer pastes a `VIBECODE-3 | template:<id>` code, asks to combine templat
    - **Nhanh (mặc định):** test cho từng tính năng, 2 lượt kiểm duyệt (mã nguồn + ảnh chụp màn hình app thật), không test thao tác trình duyệt. Ra sản phẩm nhanh hơn, tốn ít token hơn; lỗi giao diện nhỏ có thể lọt, bạn bấm thử và góp ý.
    - **Chi tiết:** test cả thao tác trên trình duyệt, kiểm duyệt test trước khi code, 5 lượt kiểm duyệt. Chắc chắn hơn nhưng lâu hơn và tốn token hơn nhiều.
    - End with: `"Mình làm theo chế độ Nhanh. Muốn đổi sang Chi tiết thì nói 'chi tiết'."` No answer about the mode = `nhanh`.
+   - Add the illustrated guide as a link (`huong-dan/index.html`): "Lần đầu dùng? Đọc hướng dẫn có ảnh ví dụ thật".
 3. **Suggest a starting point:** Send the template gallery `kit/preview/index.html` as a link. If the customer already gave an idea, suggest the 1–2 closest templates from `kit/templates/INDEX.md` (1 line each: why it fits) plus **"Dự án trống"** (`starter`). Wait for the choice (or a pasted code).
 4. **Create the project** with the chosen mode (`--mode nhanh|chi-tiet`; `nhanh` drops the module Playwright tests and keeps only the screenshot smoke test):
    - **Code pasted / template chosen:** Reject `VIBECODE-1` or `VIBECODE-2` and ask the customer to pick again. Choose a 1–3 word English kebab-case slug (append `-2`, `-3` on conflict) and run from `vibecode/`:

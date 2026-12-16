@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn dùng bộ kit</title>
+<link rel="stylesheet" href="../kit/preview/assets/fonts/fonts.css">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #111827; --muted: #4b5563; --line: #e5e7eb;
+  --primary: #2563eb; --primary-soft: #eff4ff; --ok: #15803d;
+  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--primary); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+code, .say { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
+code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 0.3rem; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 2rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font-size: 1.15rem; }
+.top a { font-size: 0.95rem; text-decoration: none; font-weight: 600; }
+
+.layout { display: grid; grid-template-columns: 15rem 1fr; gap: 2.5rem; padding: 2rem; max-width: 1600px; margin: 0 auto; }
+.side { position: sticky; top: 4.5rem; align-self: start; }
+.side p { margin: 1rem 0 0.3rem; font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.side a { display: block; padding: 0.35rem 0.7rem; border-radius: 0.5rem; color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.side a:hover { background: var(--primary-soft); color: var(--primary); }
+main { min-width: 0; }
+
+h2 { font-size: 1.6rem; margin: 0 0 1rem; scroll-margin-top: 5rem; }
+h3 { font-size: 1.1rem; margin: 2rem 0 0.8rem; scroll-margin-top: 5rem; }
+.part + .part { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+
+/* steps */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1rem 1.1rem; }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; }
+.steps b { display: block; font-size: 1.02rem; margin-bottom: 0.25rem; }
+.steps span { color: var(--muted); font-size: 0.95rem; }
+.say { display: block; overflow-wrap: anywhere; word-break: break-word; white-space: normal; margin-top: 0.5rem; padding: 0.45rem 0.7rem; border-radius: 0.5rem; background: var(--primary-soft); color: #1e3a8a; }
+
+/* modes */
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+.mode { background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1rem 1.1rem; }
+.mode b { font-size: 1.05rem; }
+.mode small { margin-left: 0.4rem; font-weight: 700; color: var(--ok); }
+.mode p { margin: 0.3rem 0 0; color: var(--muted); }
+.mode ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.mode li { font-size: 0.95rem; }
+.mode .pro { color: var(--ok); font-weight: 700; }
+.mode .con { color: #b91c1c; font-weight: 700; }
+.long { margin-top: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.8rem 1rem; }
+.long p { margin: 0.3rem 0 0; }
+
+/* say table */
+.talk { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.6rem; }
+.talk div { background: var(--surface); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.6rem 0.9rem; }
+.talk .ex { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.talk b { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+/* example */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: 1.25rem; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem; overflow: hidden; }
+figure a { display: block; line-height: 0; background: #0f172a; }
+figure img { width: 100%; height: auto; }
+figcaption { padding: 0.7rem 0.9rem 0.85rem; font-size: 0.95rem; }
+figcaption i { font-style: normal; display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--primary); color: #fff; font-size: 0.78rem; font-weight: 700; margin-right: 0.35rem; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; padding: 1rem; gap: 1rem; }
+  .side { position: static; }
+  .top { padding: 0.8rem 1rem; }
+  .gallery { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Hướng dẫn dùng bộ kit</h1>
+  <a href="../kit/preview/index.html">Thư viện mẫu →</a>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Mục lục">
+    <p>Cách dùng</p>
+    <a href="#bat-dau">Bắt đầu</a>
+    <a href="#che-do">2 chế độ</a>
+    <a href="#noi-gi">Muốn gì, nói gì</a>
+    <p>Ví dụ thật</p>
+    <a href="#vd-cai">Cài kit</a>
+    <a href="#vd-mau">Chọn mẫu</a>
+    <a href="#vd-yeu-cau">Trao đổi với AI</a>
+    <a href="#vd-phac">Duyệt bản phác</a>
+    <a href="#vd-ket-qua">Nhận app</a>
+  </nav>
+
+  <main>
+    <div class="part">
+      <h2 id="bat-dau">Bắt đầu</h2>
+      <ol class="steps">
+        <li><b>Mở thư mục trống</b><span>Trong app Claude (mục Code) hoặc Codex.</span></li>
+        <li><b>Dán câu cài đặt</b><span class="say">Cài bộ kit https://github.com/hoangcuong291101-pixel/vibecode-test-v5 vào thư mục này và bắt đầu</span></li>
+        <li><b>Chọn mẫu</b><span>Bấm link thư viện mẫu, <b style="display:inline">Sao chép mã</b>, dán vào chat. Hoặc nói ý tưởng.</span></li>
+        <li><b>Trao đổi với AI</b><span>Nói điều bạn muốn làm: thêm, sửa, xoá tính năng hay đổi giao diện. AI hỏi lại và đề xuất thêm; bạn trả lời rồi chốt danh sách tính năng.</span></li>
+        <li><b>Duyệt bản phác</b><span>Bấm thử. Ổn thì nói "ok", chưa ổn thì nói cần sửa gì.</span></li>
+        <li><b>Nhận app</b><span>Bấm link, dùng thử. Ổn thì chốt; lỗi thì kể lại.</span></li>
+      </ol>
+      <p style="color:var(--muted);margin-top:1rem">AI hỏi xác nhận thì trả lời <b>"có"</b>. Máy hiện hộp xin quyền thì bấm <b>Cho phép</b>.</p>
+
+      <h3 id="che-do">2 chế độ</h3>
+      <div class="modes">
+        <div class="mode"><b>Nhanh</b><small>MẶC ĐỊNH</small>
+          <ul>
+            <li><span class="pro">Ưu:</span> ra sản phẩm sớm hơn, tốn ít token hơn.</li>
+            <li><span class="pro">Ưu:</span> vẫn có test cho từng tính năng và 2 lượt kiểm duyệt (code + ảnh chụp màn hình app).</li>
+            <li><span class="con">Nhược:</span> không test thao tác trên trình duyệt, lỗi giao diện nhỏ có thể lọt; bạn cần bấm thử kỹ hơn.</li>
+          </ul></div>
+        <div class="mode"><b>Chi tiết</b><small style="color:var(--muted)">NÓI "CHI TIẾT" LÚC BẮT ĐẦU</small>
+          <ul>
+            <li><span class="pro">Ưu:</span> kiểm tra kỹ nhất: test cả thao tác trên trình duyệt, duyệt test trước khi code, 5 lượt kiểm duyệt.</li>
+            <li><span class="pro">Ưu:</span> ít lỗi lọt hơn, hợp với app dùng lâu dài hoặc nhiều người dùng.</li>
+            <li><span class="con">Nhược:</span> lâu hơn nhiều và tốn nhiều token hơn.</li>
+          </ul></div>
+      </div>
+
+      <h3 id="noi-gi">Muốn gì, nói gì</h3>
+      <p style="color:var(--muted);margin:0 0 0.8rem">Câu nói dưới đây chỉ là ví dụ ngắn. Bạn cứ nói tự nhiên, dài và chi tiết bao nhiêu cũng được; càng rõ thì AI càng ít phải hỏi lại.</p>
+      <div class="talk">
+        <div><b>Thêm tính năng</b>"Thêm trang tổng quan công việc"</div>
+        <div><b>Đổi giao diện</b>"Đổi màu chính sang xanh lá" hoặc gửi ảnh mẫu kèm "đổi phong cách như thế này"</div>
+        <div><b>Sửa lỗi</b>Đã bấm gì, thấy gì, mong đợi gì</div>
+        <div><b>Không biết chọn</b>"Bạn đề xuất giúp" hoặc "ok"</div>
+        <div><b>Mở lại app</b>"Mở app"</div>
+        <div><b>Nghỉ / làm tiếp</b>"Tạm dừng" / "Làm tiếp"</div>
+      </div>
+      <div class="long"><b>Ví dụ một yêu cầu chi tiết</b>
+        <p>"Mình muốn thêm trang Tổng quan cho trưởng nhóm. Mở ra là thấy ngay có bao nhiêu việc trễ hạn, ai đang ôm nhiều việc, tuần này nhóm xong được bao nhiêu việc. Có nút chọn xem hôm nay, tuần này, tháng này. Thành viên thường thì chỉ thấy số liệu việc của mình."</p></div>
+    </div>
+
+    <div class="part">
+      <h2>Ví dụ thật: thêm trang Tổng quan</h2>
+
+      <h3 id="vd-cai">Cài kit</h3>
+      <div class="gallery">
+        <figure><a href="anh/01-mo-thu-muc.jpg" target="_blank"><img src="anh/01-mo-thu-muc.jpg" alt="Chọn thư mục" loading="lazy"></a><figcaption><i>1</i>Trong app Claude, mục Code: bấm tên thư mục dưới ô chat, chọn <b>Open a folder</b> rồi chọn thư mục trống bạn vừa tạo (ở đây là <code>test</code>).</figcaption></figure>
+        <figure><a href="anh/02-cai-kit.jpg" target="_blank"><img src="anh/02-cai-kit.jpg" alt="Cài kit" loading="lazy"></a><figcaption><i>2</i>Dán câu cài đặt rồi gửi. AI tự tải và cài kit, kiểm tra máy đủ Node.js và Python, rồi gửi link <b>Thư viện mẫu</b> và hỏi bạn muốn làm app gì. (Bản kit mới còn giới thiệu 2 chế độ ở đây.)</figcaption></figure>
+      </div>
+
+      <h3 id="vd-mau">Chọn mẫu</h3>
+      <div class="gallery">
+        <figure><a href="anh/03-thu-vien-mau.jpg" target="_blank"><img src="anh/03-thu-vien-mau.jpg" alt="Thư viện mẫu" loading="lazy"></a><figcaption><i>3</i>Bấm link <b>Thư viện mẫu</b>: mỗi thẻ là một app mẫu chạy được. <b>Dự án trống</b> để bắt đầu từ con số không.</figcaption></figure>
+        <figure><a href="anh/04-xem-mau.jpg" target="_blank"><img src="anh/04-xem-mau.jpg" alt="Xem mẫu" loading="lazy"></a><figcaption><i>4</i>Bấm vào một mẫu để bấm thử như app thật, đổi xem trên máy tính/điện thoại, sáng/tối. Ưng thì bấm <b>Sao chép mã</b> ở góc phải trên.</figcaption></figure>
+        <figure><a href="anh/05-tao-du-an.jpg" target="_blank"><img src="anh/05-tao-du-an.jpg" alt="Tạo dự án" loading="lazy"></a><figcaption><i>5</i>Dán mã vào chat (<code>VIBECODE-3 | template:team-checklist</code>). AI tạo dự án, cài đặt, mở app, liệt kê app đã có gì, gửi link <b>Mở ứng dụng</b> kèm tài khoản thử, rồi hỏi bạn muốn thêm, đổi hay bỏ gì.</figcaption></figure>
+        <figure><a href="anh/06-mo-app.jpg" target="_blank"><img src="anh/06-mo-app.jpg" alt="Mở app" loading="lazy"></a><figcaption><i>6</i>Bấm link, app mở trong trình duyệt. Đăng nhập bằng tài khoản thử <code>demo</code> / <code>demo123</code> để dùng thử.</figcaption></figure>
+      </div>
+
+      <h3 id="vd-yeu-cau">Trao đổi với AI, chốt danh sách</h3>
+      <div class="gallery">
+        <figure><a href="anh/07-noi-yeu-cau.jpg" target="_blank"><img src="anh/07-noi-yeu-cau.jpg" alt="Nói yêu cầu" loading="lazy"></a><figcaption><i>7</i>Bạn nói: "mình muốn thêm 1 trang tổng quan, báo cáo tình hình các công việc, tiến độ thống kê". AI xem dữ liệu app đang có rồi hỏi 4 câu: ai xem trang này, mở ra muốn biết gì, xem theo khoảng thời gian nào, đang theo dõi bằng cách nào. Không muốn nghĩ thì bấm <b>Bạn đề xuất giúp</b>.</figcaption></figure>
+        <figure><a href="anh/08-de-xuat.jpg" target="_blank"><img src="anh/08-de-xuat.jpg" alt="Đề xuất" loading="lazy"></a><figcaption><i>8</i>AI gửi <b>Danh sách tính năng</b> (6 mục: ai xem gì, ô số liệu, tiến độ nhóm, theo từng người, theo thời gian, danh sách cần chú ý) và <b>Mình đề xuất thêm</b> 3 mục (lọc theo nhãn, xuất Excel, mở app vào Tổng quan). Bạn giữ, bỏ hoặc sửa từng mục.</figcaption></figure>
+        <figure><a href="anh/09-chot-danh-sach.jpg" target="_blank"><img src="anh/09-chot-danh-sach.jpg" alt="Chốt danh sách" loading="lazy"></a><figcaption><i>9</i>Bạn trả lời "chỉ giữ 6 mục đầu thôi". AI ghi lại rồi hỏi chi tiết bằng lựa chọn A/B: đặt trang ở đâu trên menu, mặc định xem khoảng thời gian nào, biểu đồ dạng gì, có muốn xem bản phác trước không. Mục <i style="all:unset;font-style:italic">(đề xuất)</i> là cách thường dùng.</figcaption></figure>
+        <figure><a href="anh/10-tra-loi.jpg" target="_blank"><img src="anh/10-tra-loi.jpg" alt="Trả lời" loading="lazy"></a><figcaption><i>10</i>Trả lời ngắn từng câu, có thể kèm ý riêng ("2 chỉ ngày hôm nay, có thể đổi để xem tuần này, tháng này"). AI hỏi thêm 2 câu nhỏ; đồng ý hết đề xuất thì chỉ cần "ok".</figcaption></figure>
+      </div>
+
+      <h3 id="vd-phac">Duyệt bản phác</h3>
+      <div class="gallery">
+        <figure><a href="anh/11-ban-phac.jpg" target="_blank"><img src="anh/11-ban-phac.jpg" alt="Bản phác" loading="lazy"></a><figcaption><i>11</i>AI vẽ bản phác trang Tổng quan với số liệu mẫu, mở ngay cạnh khung chat để bấm thử, và tóm tắt trang có gì. Bấm <b>Ổn, làm thật</b> hoặc <b>Mình muốn sửa</b>.</figcaption></figure>
+        <figure><a href="anh/12-doi-phong-cach.jpg" target="_blank"><img src="anh/12-doi-phong-cach.jpg" alt="Gửi ảnh mẫu" loading="lazy"></a><figcaption><i>12</i>Muốn đổi cả phong cách: dán ảnh một giao diện bạn thích kèm "mình muốn đổi phong cách thiết kế như thế này". AI chỉ lấy phong cách, không chép thương hiệu, rồi hỏi 4 câu A/B: đổi phần nào, màu chính, thẻ việc tô màu theo nhãn, thanh tiến độ việc con.</figcaption></figure>
+        <figure><a href="anh/13-ban-phac-moi.jpg" target="_blank"><img src="anh/13-ban-phac-moi.jpg" alt="Bản phác mới" loading="lazy"></a><figcaption><i>13</i>Bản phác mới cho cả app: màu xanh dương, khung bo tròn, ô tìm việc và nút Tạo việc trên cùng, thẻ Kanban tô màu theo nhãn, có thanh tiến độ việc con. AI đã tự bấm thử trên máy tính và điện thoại.</figcaption></figure>
+        <figure><a href="anh/14-ban-phac-dang-nhap.jpg" target="_blank"><img src="anh/14-ban-phac-dang-nhap.jpg" alt="Đăng nhập mới" loading="lazy"></a><figcaption><i>14</i>Trang đăng nhập cũng đổi theo. Bạn nói "ok": AI chốt thiết kế và bắt đầu làm thật.</figcaption></figure>
+      </div>
+
+      <h3 id="vd-ket-qua">Nhận app</h3>
+      <div class="gallery">
+        <figure><a href="anh/15-ket-qua.jpg" target="_blank"><img src="anh/15-ket-qua.jpg" alt="Kết quả" loading="lazy"></a><figcaption><i>15</i>AI làm xong và gửi link <b>Mở ứng dụng</b>: app thật đã có mục <b>Tổng quan</b> đầu menu, đổi sang phong cách mới, mọi kiểm tra tự động đều đạt. Bạn bấm thử; ổn thì đồng ý chốt phiên bản, thấy lỗi thì kể lại. (Lần này chạy chế độ Chi tiết; chế độ Nhanh có ít lượt kiểm duyệt hơn nên xong sớm hơn.)</figcaption></figure>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

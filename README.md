@@ -14,6 +14,8 @@ Bộ kit này không phải một ứng dụng. Nó là bộ luật và công c�
    AI tự tải bộ kit vào đúng thư mục đang mở, kiểm tra máy và cài đặt. Khi AI hỏi xác nhận, bạn trả lời **"có"**. Khi máy hiện hộp thoại xin quyền, bấm **Cho phép**.
 3. **Chọn chế độ và điểm bắt đầu.** AI giới thiệu 2 chế độ làm việc: **Nhanh** (mặc định) và **Chi tiết**. Muốn giữ Nhanh thì không cần trả lời gì. Sau đó bạn chọn một mẫu có sẵn (AI gửi đường dẫn xem mẫu), hoặc chọn dự án trống, hoặc nói ý tưởng để AI gợi ý mẫu gần nhất.
 
+Muốn xem trước từng bước có ảnh chụp thật: mở `huong-dan/index.html` (sau khi cài).
+
 Máy cần **macOS hoặc Linux** (Windows dùng WSL). Thiếu gì (Node.js, Python 3), AI sẽ báo và hướng dẫn từng bước ngắn.
 
 ## Dành cho AI: cài bộ kit (English, for the AI)
@@ -35,8 +37,9 @@ When the customer asks to install this kit from its GitHub link:
    - **Chi tiết:** test cả thao tác trên trình duyệt, kiểm duyệt test trước khi code, 5 lượt kiểm duyệt. Chắc chắn hơn nhưng lâu hơn. Nói **"chi tiết"** lúc bắt đầu để chọn.
 4. **Sửa lỗi (`sua-loi`):** Thấy chỗ nào chạy sai, chỉ cần mô tả bạn đã bấm gì, thấy gì và mong đợi gì — AI tự tái hiện, sửa và kiểm tra lại.
 5. **Tạm dừng & Làm tiếp:** Nói **"tạm dừng"** để AI lưu lại và tắt hết ứng dụng. Lần sau mở lại, nói **"làm tiếp"** để AI liệt kê dự án và làm tiếp đúng chỗ đang dở.
-- Xem tiến độ hiện tại ở `projects/<tên>/specs/PLAN.md`. Hướng dẫn có hình: bấm đúp `kit/preview/huong-dan.html`. Đừng sửa gì trong `kit/`.
+- Xem tiến độ hiện tại ở `projects/<tên>/specs/PLAN.md`. Hướng dẫn có hình: bấm đúp `huong-dan/index.html`. Đừng sửa gì trong `kit/`.
 
+<!-- Tạm ẩn với học viên: đưa lên mạng, gỡ, xoá dự án (AI vẫn làm được khi được nhờ).
 ## Đưa lên mạng (`dua-len-mang`)
 
 Muốn người khác mở được ứng dụng, nói **"đưa lên mạng"**. AI sẽ hỏi lại một lần rồi làm gần hết; bạn chỉ cần:
@@ -44,3 +47,4 @@ Muốn người khác mở được ứng dụng, nói **"đưa lên mạng"**. 
 - Bấm vào đường dẫn AI gửi để đồng ý đăng nhập (riêng GitHub có thêm một mã để dán), và bấm **Cho phép** nếu máy hiện hộp thoại xin quyền.
 - Khi chốt bản mới hoặc nói **"cập nhật lên mạng"**, AI tự cập nhật bản trực tuyến. Nói **"quay lại bản cũ"** để về phiên bản trước (dữ liệu trong ứng dụng không quay lại theo).
 - Mã nguồn lưu trong kho GitHub **riêng tư**; ứng dụng thì ai có đường dẫn đều mở được.
+-->
