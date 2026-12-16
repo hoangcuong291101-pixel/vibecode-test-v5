@@ -24,7 +24,8 @@ const SKIP_NAMES = new Set([
   '.git',
 ]);
 
-function copyDir(src, dest) {
+// skipE2e: fast-mode projects (project.json "mode": "nhanh") do not take module Playwright tests (*.e2e.ts).
+function copyDir(src, dest, skipE2e = false) {
   if (!fs.existsSync(src)) return 0;
   let count = 0;
   fs.mkdirSync(dest, { recursive: true });
@@ -33,8 +34,9 @@ function copyDir(src, dest) {
     const s = path.join(src, entry.name);
     const d = path.join(dest, entry.name);
     if (entry.isDirectory()) {
-      count += copyDir(s, d);
+      count += copyDir(s, d, skipE2e);
     } else if (entry.isFile()) {
+      if (skipE2e && entry.name.endsWith('.e2e.ts')) continue;
       fs.copyFileSync(s, d);
       count++;
     }
@@ -232,6 +234,7 @@ export function addModule({
   if (!from) throw new Error('Thiếu --from <template|shared>.');
   if (!modules || modules.length === 0) throw new Error('Thiếu --module <tên-module>.');
   if (!fs.existsSync(targetDir)) throw new Error(`Không tìm thấy thư mục dự án đích: ${targetDir}`);
+  const fast = (readJsonIfExists(path.join(targetDir, 'project.json')) || {}).mode === 'nhanh';
 
   if (from === 'shared') {
     const res = syncShared({
@@ -285,7 +288,7 @@ export function addModule({
       const srcMod = path.join(srcDir, side, 'modules', mod);
       const destMod = path.join(targetDir, side, 'modules', mod);
       if (fs.existsSync(srcMod)) {
-        copiedFiles += copyDir(srcMod, destMod);
+        copiedFiles += copyDir(srcMod, destMod, fast);
         if (side === 'backend') backendModDirs.push(srcMod);
         else frontendModDirs.push(srcMod);
       }
@@ -305,7 +308,7 @@ export function addModule({
         const srcSub = path.join(srcDir, side, 'submodules', subName);
         const destSub = path.join(targetDir, side, 'submodules', subName);
         if (fs.existsSync(srcSub)) {
-          copiedFiles += copyDir(srcSub, destSub);
+          copiedFiles += copyDir(srcSub, destSub, fast);
           copiedSub = true;
           if (side === 'backend') backendModDirs.push(srcSub);
           else frontendModDirs.push(srcSub);

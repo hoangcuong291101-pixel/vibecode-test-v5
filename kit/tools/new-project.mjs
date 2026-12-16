@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Creates a student project directly from a template in kit/templates/<id>/.
 // Usage (run from vibecode/):
-//   node kit/tools/new-project.mjs "VIBECODE-3 | template:<id>" --name <slug> [--title "Tên ứng dụng"] [--root <dir>]
+//   node kit/tools/new-project.mjs "VIBECODE-3 | template:<id>" --name <slug> [--title "Tên ứng dụng"] [--mode nhanh|chi-tiet] [--root <dir>]
 //   --name   project folder: 1-3 English words, kebab-case ASCII. If projects/<slug> exists, -2, -3 ... is used.
 //   --title  app name shown in the UI (default: the template's own Vietnamese name)
+//   --mode   nhanh (default): drop the module Playwright tests (*.e2e.ts under backend/ and web-app-frontend/; tests/smoke.e2e.ts stays
+//            for screenshots) and refresh tests/baseline.json; chi-tiet: keep everything. Written to project.json "mode".
 //   --root   base folder that holds projects/ (default: vibecode/; tests use a temp folder)
 // Copies kit/templates/<id>/ to <root>/projects/<slug>/ (skipping node_modules, .wrangler, dist, test-results, .kit, .DS_Store, template.json, preview/),
 // renames package.json and backend/wrangler.jsonc, writes project.json and specs/PLAN.md, then (if git is installed) makes it a git repo
@@ -26,7 +28,7 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  const args = { code: undefined, name: undefined, title: undefined, root: path.resolve(KIT, '..') };
+  const args = { code: undefined, name: undefined, title: undefined, mode: 'nhanh', root: path.resolve(KIT, '..') };
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -36,6 +38,7 @@ function parseArgs(argv) {
     };
     if (a === '--name') args.name = take();
     else if (a === '--title') args.title = take();
+    else if (a === '--mode') args.mode = take();
     else if (a === '--root') args.root = path.resolve(take());
     else if (a.startsWith('--')) fail(`Không hiểu tuỳ chọn ${a}.`);
     else positional.push(a);
@@ -122,9 +125,10 @@ function renameProject(dest, slug, title) {
   }
 }
 
-function buildProjectJson(meta, id, code) {
+function buildProjectJson(meta, id, code, mode) {
   return {
     template: id,
+    mode,
     templateTitleVi: meta.titleVi || id,
     code,
     version: 0,
@@ -155,6 +159,25 @@ Trạng thái: xong
 `;
 }
 
+// Fast mode: remove module Playwright tests (keep tests/smoke.e2e.ts, used for screenshots), then refresh the test-count baseline.
+function stripModuleE2e(dest) {
+  let removed = 0;
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.e2e.ts')) { fs.rmSync(p); removed++; }
+    }
+  };
+  for (const side of ['backend', 'web-app-frontend']) {
+    if (fs.existsSync(path.join(dest, side))) walk(path.join(dest, side));
+  }
+  if (fs.existsSync(path.join(dest, 'tooling/check-tests.mjs'))) {
+    spawnSync(process.execPath, ['tooling/check-tests.mjs', '--update-baseline'], { cwd: dest, encoding: 'utf8' });
+  }
+  return removed;
+}
+
 // Runs git in the project folder; returns the finished process (status null when git is not installed).
 const git = (dir, argv) => spawnSync('git', argv, { cwd: dir, encoding: 'utf8' });
 
@@ -178,6 +201,7 @@ const available = listTemplates();
 if (!available.includes(id)) {
   fail(`Không có mẫu "${id}". Các mẫu hiện có: ${available.join(', ')}.`);
 }
+if (!['nhanh', 'chi-tiet'].includes(args.mode)) fail(`Chế độ "${args.mode}" chưa đúng: dùng --mode nhanh hoặc --mode chi-tiet.`);
 if (!args.name) fail('Thiếu tên thư mục dự án. Thêm --name <tên>, ví dụ --name todo-app.');
 if (!SLUG.test(args.name)) {
   fail(`Tên "${args.name}" chưa đúng: dùng 1 đến 3 từ tiếng Anh viết thường, nối bằng dấu gạch ngang, không dấu (ví dụ todo-app).`);
@@ -193,13 +217,14 @@ const code = `VIBECODE-3 | template:${id}`;
 
 copyDir(source, dest);
 renameProject(dest, slug, args.title);
-write(path.join(dest, 'project.json'), JSON.stringify(buildProjectJson(meta, id, code), null, 2) + '\n');
+if (args.mode === 'nhanh') stripModuleE2e(dest);
+write(path.join(dest, 'project.json'), JSON.stringify(buildProjectJson(meta, id, code, args.mode), null, 2) + '\n');
 fs.mkdirSync(path.join(dest, 'specs'), { recursive: true });
 write(path.join(dest, 'specs/PLAN.md'), planText(meta));
 const repo = initRepo(dest, id);
 
 const shown = path.relative(args.root, dest) || dest;
-console.log(`Đã tạo dự án "${slug}" từ mẫu "${meta.titleVi}" tại ${shown}.`);
+console.log(`Đã tạo dự án "${slug}" từ mẫu "${meta.titleVi}" tại ${shown} (chế độ ${args.mode === 'nhanh' ? 'làm nhanh' : 'làm chi tiết'}).`);
 if (slug !== args.name) console.log(`Tên "${args.name}" đã có người dùng, nên dự án mới tên là "${slug}".`);
 if (repo === 'ok') console.log('Đã lưu bản đầu tiên bằng git (commit "Tạo dự án từ mẫu ' + id + '").');
 else if (repo === 'no-git') console.log('Máy chưa cài git nên chưa lưu phiên bản được; cài git rồi nhờ Trưởng nhóm lưu sau.');

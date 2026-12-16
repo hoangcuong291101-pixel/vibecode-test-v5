@@ -14,6 +14,7 @@ For the Leader only (subagents never talk to the customer). Defaults (`RULES.md 
 
 ## 2. Discovery first (new app, new feature, Small/Large changes)
 Goal: collect **all** of the customer's needs before any detail question. Skip for Very small changes and bug reports.
+- **From a template:** First show what the app already has (app link from `Xem ở` + the template's feature list, 1 line each) and ask what to add, change or remove.
 - **Listen:** Ask open questions in plain Vietnamese, no A/B/C yet, max 4 per message: who uses the app, the main job it must do, the daily steps today, what must be there on day one, anything they dislike in tools they use now. Let the customer talk freely; ask follow-ups until no new need appears.
 - **Suggest:** Then send `**Mình đề xuất thêm**` with 2–5 numbered features the customer did not mention but similar apps usually need (1 everyday sentence each, why it helps). The customer keeps, drops, or changes each.
 - **Agree on the list:** Send `**Danh sách tính năng**` (customer needs + accepted suggestions, 1 line each), `---`, then `"Danh sách đã đủ chưa? Bạn muốn thêm hay bỏ gì không?"`. Write the list in `specs/PLAN.md` (`Đang chờ`) if the project exists, and end the turn. Repeat until the customer says it is complete.

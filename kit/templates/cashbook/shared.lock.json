@@ -127,7 +127,7 @@
     "tooling/check-migration.mjs": "9469677a11c0143dddee3fb5e6f0e4b39395b0fdebb28bc9739fee42007621f2",
     "tooling/check-shared.mjs": "a268c335ad18568d8a4c9e333c46c83d0331fb829ddf2d51e96c99a53af3b15b",
     "tooling/check-sketch.mjs": "bfbf8531f07a02f648d93a9fc4e717269f1fbef81d2b7fc47b7ddb878866a570",
-    "tooling/check-specs.mjs": "f75e4f4a3cddec9dc1645a64d70ce1d50dc27e89c1dfade71ee1705cb436bf44",
+    "tooling/check-specs.mjs": "f92618b5f4d6a1c6be5f27451b6bc79969497b125a852aa2dd4a7598dfec6abe",
     "tooling/check-structure.mjs": "70f046d240d5dcf388069ac4b65ead622ab74835bec989d3d51a7bdf4454c339",
     "tooling/check-tests.mjs": "3db8e433883fc01c0f41bcacc0d952a6cd27adcf0bf18e7d47298415f13bdef0",
     "tooling/deny-deps.json": "e2aaa0682792d205219dec831a97b37c237e9e26eae9180fa2c97542384da659",

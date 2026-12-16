@@ -32,7 +32,7 @@ For `builder`. Machine rules (types, imports, zod validation, conventions, `data
 - Show validation errors directly under the field in Vietnamese, confirm before destructive deletes, show a toast after saving, and verify layout at 390px mobile width.
 
 ## 4. Testing (red first)
-- Write shared `contract.ts` zod types and failing tests (backend unit/routes, frontend unit/e2e) **before** implementation; run `npm test` to confirm red.
+- Write shared `contract.ts` zod types and failing tests (backend unit/routes, frontend unit; frontend e2e only in `chi-tiet` mode) **before** implementation; run `npm test` to confirm red.
 - Class B/C/D migrations require a migration test (apply prior migrations → insert rows → apply new migration → assert data survival).
 - Never weaken assertions or edit reviewed tests without `.kit/allow-test-edit` approved by `reviewer`.
 

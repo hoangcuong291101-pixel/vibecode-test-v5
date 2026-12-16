@@ -49,3 +49,20 @@ test('checkSpecs no longer enforces spec format (line limits, headings, PLAN sta
   const res = checkSpecs(tmp);
   assert.equal(res.ok, true, res.errors.join('\n'));
 });
+
+test('checkSpecs in fast mode (project.json mode nhanh) skips U<n> coverage but still requires R<n>', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'check-specs-fast-'));
+  fs.cpSync(INVALID, tmp, { recursive: true });
+  const mod = path.join(tmp, 'web-app-frontend/modules/fast-ui');
+  fs.mkdirSync(path.join(mod, 'tests'), { recursive: true });
+  fs.writeFileSync(path.join(mod, 'SPEC.md'), '# fast-ui\n\n## Luật\n- U1: nút Lưu bị khoá khi đang gửi\n');
+  fs.writeFileSync(path.join(mod, 'tests/format.test.ts'), "test('định dạng ngày', () => {});\n");
+
+  const full = checkSpecs(tmp).errors.join('\n');
+  assert.match(full, /fast-ui: rule "U1" in SPEC\.md has no test name containing "U1"/);
+
+  fs.writeFileSync(path.join(tmp, 'project.json'), JSON.stringify({ mode: 'nhanh' }));
+  const fast = checkSpecs(tmp).errors.join('\n');
+  assert.doesNotMatch(fast, /fast-ui: rule "U1"/);
+  assert.match(fast, /rule "R2" in SPEC\.md has no test name containing "R2"/);
+});

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-specs.mjs: traceability between specs and code only: R/U rules <-> test names, specs/DESIGN.md screens <-> web-app-frontend/core/routes.ts (+ sketch pages exist), backend API routes <-> tests.
+// check-specs.mjs: traceability between specs and code only: R/U rules <-> test names (U skipped in fast mode), specs/DESIGN.md screens <-> web-app-frontend/core/routes.ts (+ sketch pages exist), backend API routes <-> tests.
 // Spec format (line limits, headings, PLAN status/checkboxes, links) is guidance in tooling/spec-templates/, not enforced.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -131,7 +131,17 @@ function routePathMatches(routePattern, calledPath, modName) {
   return false;
 }
 
+// Fast mode (project.json "mode": "nhanh"): screen rules U<n> are checked by smoke screenshots + review, not by tests.
+function isFastMode(rootDir) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(rootDir, 'project.json'), 'utf8')).mode === 'nhanh';
+  } catch {
+    return false;
+  }
+}
+
 function checkModulesSpecsAndTests(rootDir, errors) {
+  const fast = isFastMode(rootDir);
   for (const side of ['backend', 'web-app-frontend']) {
     const codePrefix = side === 'backend' ? 'R' : 'U';
     for (const kind of ['modules', 'submodules']) {
@@ -176,6 +186,7 @@ function checkModulesSpecsAndTests(rootDir, errors) {
             }
           }
           for (const code of definedCodes) {
+            if (fast && side === 'web-app-frontend') break;
             if (!testedCodes.has(code)) {
               errors.push(`${relDir}: rule "${code}" in SPEC.md has no test name containing "${code}"`);
             }

@@ -123,3 +123,25 @@ test('add --from <template> copies module 2 sides, tests, renumbers migrations f
   assert.match(res.stdout, /routes\.ts/);
   assert.match(res.stdout, /nav\.ts/);
 });
+
+test('add --from <template> into a fast-mode project (project.json mode nhanh) skips module e2e tests', () => {
+  const tmp = makeTmp('add-fast-');
+  const srcTpl = path.join(tmp, 'templates', 'team-checklist');
+  const project = path.join(tmp, 'project');
+  writeFile(path.join(srcTpl, 'backend/modules/tasks/tests/tasks.test.ts'), '// R1 test\n');
+  writeFile(path.join(srcTpl, 'web-app-frontend/modules/tasks/tests/board.test.ts'), '// unit\n');
+  writeFile(path.join(srcTpl, 'web-app-frontend/modules/tasks/tests/board.e2e.ts'), '// e2e\n');
+  writeFile(path.join(project, 'project.json'), JSON.stringify({ mode: 'nhanh' }));
+  writeFile(path.join(project, 'backend/db/migrations/0100_existing-init.sql'), 'CREATE TABLE ex (id INT);\n');
+
+  const res = spawnSync(
+    process.execPath,
+    [SCRIPT, '--from', 'team-checklist', '--module', 'tasks', '--to', project, '--templates', path.join(tmp, 'templates')],
+    { encoding: 'utf8' }
+  );
+  assert.equal(res.status, 0, res.stderr);
+  assert.equal(fs.existsSync(path.join(project, 'backend/modules/tasks/tests/tasks.test.ts')), true);
+  assert.equal(fs.existsSync(path.join(project, 'web-app-frontend/modules/tasks/tests/board.test.ts')), true);
+  assert.equal(fs.existsSync(path.join(project, 'web-app-frontend/modules/tasks/tests/board.e2e.ts')), false);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

@@ -241,3 +241,41 @@ test('without git the project is still created and one Vietnamese line says so',
   rmRoot(root);
   fs.rmSync(empty, { recursive: true });
 });
+
+const findE2e = (dir) => {
+  const out = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.e2e.ts')) out.push(path.relative(dir, p));
+    }
+  };
+  walk(dir);
+  return out;
+};
+
+test('default mode nhanh drops module e2e tests, keeps the smoke test, refreshes the baseline', () => {
+  const root = makeRoot();
+  const r = run([CODE, '--name', 'fast-app'], root);
+  assert.equal(r.code, 0, r.err);
+  const dir = path.join(root, 'projects', 'fast-app');
+  assert.deepEqual(findE2e(dir), [path.join('tests', 'smoke.e2e.ts')]);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'project.json'), 'utf8')).mode, 'nhanh');
+  const check = spawnSync('node', ['tooling/check-tests.mjs'], { cwd: dir, encoding: 'utf8' });
+  assert.doesNotMatch(check.stderr, /Test count decreased/);
+  rmRoot(root);
+});
+
+test('--mode chi-tiet keeps every e2e test; a bad mode is rejected', () => {
+  const root = makeRoot();
+  const r = run([CODE, '--name', 'full-app', '--mode', 'chi-tiet'], root);
+  assert.equal(r.code, 0, r.err);
+  const dir = path.join(root, 'projects', 'full-app');
+  assert.ok(findE2e(dir).length > 1);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'project.json'), 'utf8')).mode, 'chi-tiet');
+  const bad = run([CODE, '--name', 'x-app', '--mode', 'ultra'], root);
+  assert.equal(bad.code, 1);
+  assert.match(bad.err, /--mode nhanh hoặc --mode chi-tiet/);
+  rmRoot(root);
+});
